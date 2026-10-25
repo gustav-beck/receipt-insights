@@ -1,0 +1,12 @@
+name: receipt-insights
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # Pinned: ingest/ uses iLidl's internal helpers, which may change without notice.
+      - ilidl[auth]==0.2.0
+variables:
+  # Ignore packages from the user-wide site-packages folder.
+  PYTHONNOUSERSITE: "1"
