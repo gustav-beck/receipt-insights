@@ -1,0 +1,28 @@
+# Real receipt data
+data/
+
+# Credentials
+.env
+.env.*
+!.env.example
+secrets/
+
+# Database files and dumps
+*.db
+*.sqlite
+*.dump
+*.sql.gz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Editor and OS clutter
+.vscode/
+.claude/settings.local.json
+Thumbs.db
+.DS_Store
