@@ -35,6 +35,36 @@ def receipts_table(raw: list[dict]) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("date").reset_index(drop=True)
 
 
+def parse_decimal(text: str) -> float:
+    """Lidl writes numbers German-style: '1,99' -> 1.99."""
+    return float(text.replace(".", "").replace(",", "."))
+
+
+def items_from_native(receipt: dict) -> list[dict]:
+    """Line items of an old NATIVE receipt (2022 to early 2023)."""
+    rows = []
+    for line in receipt["itemsLine"]:
+        discount = sum(parse_decimal(d["amount"]) for d in line["discounts"] or [])
+        original_price = parse_decimal(line["originalAmount"])
+        rows.append(
+            {
+                "receipt_id": receipt["id"],
+                "name": line["name"],
+                "unit_price": parse_decimal(line["currentUnitPrice"]),
+                "quantity": parse_decimal(line["quantity"]),
+                "is_weight": bool(line["isWeight"]),
+                "original_price": original_price,
+                "tax_group": line["taxGroupName"],
+                "article_code": line["codeInput"],
+                "code_type": "plu" if len(line["codeInput"]) == 5 else "ean",
+                "discount": discount,
+                "net_price": original_price - discount,
+                "deposit": parse_decimal(line["deposit"]["amount"]) if line["deposit"] else 0.0,
+            }
+        ) 
+    return rows
+
+
 def main() -> None:
     raw = load_raw_receipts()
     receipts = receipts_table(raw)
