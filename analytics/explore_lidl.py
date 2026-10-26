@@ -8,6 +8,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
+from bs4 import BeautifulSoup
 
 RAW_DIR = Path("data/raw/lidl")
 
@@ -37,7 +38,7 @@ def receipts_table(raw: list[dict]) -> pd.DataFrame:
 
 def parse_decimal(text: str) -> float:
     """Lidl writes numbers German-style: '1,99' -> 1.99."""
-    return float(text.replace(".", "").replace(",", "."))
+    return float(text.replace(",", "."))
 
 
 def items_from_native(receipt: dict) -> list[dict]:
@@ -62,6 +63,46 @@ def items_from_native(receipt: dict) -> list[dict]:
                 "deposit": parse_decimal(line["deposit"]["amount"]) if line["deposit"] else 0.0,
             }
         ) 
+    return rows
+
+
+def items_from_html(receipt: dict) -> list[dict]:
+    """Line items of an HTML receipt (from 2023)."""
+    soup = BeautifulSoup(receipt["htmlPrintedReceipt"], "html.parser")
+    rows = []
+    seen_ids = set()
+    # Articles and discounts in receipt order, so a discount can be matched to the article before it.
+    for span in soup.select("span.article, span.discount"):
+        line_id = span.get("id")
+        if line_id in seen_ids:
+            continue
+        seen_ids.add(line_id)
+
+        if "discount" in span.get("class"):
+            # The amount is only in the text, e.g. "-0,48", spread over several spans of this line.
+            fragments = [s.get_text(strip=True) for s in soup.find_all("span", id=line_id)]
+            amount = parse_decimal([f for f in fragments if f][-1])
+            article = rows[-1]
+            article["discount"] += -amount
+            article["net_price"] = round(article["original_price"] - article["discount"], 2)
+            continue
+
+        unit_price = parse_decimal(span.get("data-unit-price"))
+        quantity = parse_decimal(span.get("data-art-quantity", "1")) # weighted items have non-integer quantities, e.g. 0.5 (kg)
+        rows.append(
+            {
+                "receipt_id": receipt["id"],
+                "name": span.get("data-art-description"),
+                "tax_group": span.get("data-tax-type"),
+                "unit_price": unit_price,
+                "quantity": quantity,
+                "article_code": span.get("data-art-id"),
+                "code_type": "lidl",
+                "original_price": round(unit_price * quantity, 2),
+                "discount": 0.0,
+                "net_price": round(unit_price * quantity, 2),
+            }
+        )
     return rows
 
 
