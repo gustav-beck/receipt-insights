@@ -3,6 +3,9 @@ channels:
   - defaults
 dependencies:
   - python=3.12
+  - pandas
+  - beautifulsoup4
+  - matplotlib
   - pip
   - pip:
       # Pinned: ingest/ uses iLidl's internal helpers, which may change without notice.
