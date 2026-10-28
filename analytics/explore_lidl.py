@@ -4,6 +4,7 @@ Run from the repository root:  python analytics/explore_lidl.py
 """
 
 import json
+import re
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -69,40 +70,75 @@ def items_from_native(receipt: dict) -> list[dict]:
 def items_from_html(receipt: dict) -> list[dict]:
     """Line items of an HTML receipt (from 2023)."""
     soup = BeautifulSoup(receipt["htmlPrintedReceipt"], "html.parser")
+    # Each printed line is split over several spans that share one id; group them in receipt order.
+    lines: dict[str, list] = {}
+    for span in soup.find_all("span", id=re.compile(r"^purchase_list_line_")):
+        lines.setdefault(span["id"], []).append(span)
+
     rows = []
-    seen_ids = set()
-    # Articles and discounts in receipt order, so a discount can be matched to the article before it.
-    for span in soup.select("span.article, span.discount"):
-        line_id = span.get("id")
-        if line_id in seen_ids:
-            continue
-        seen_ids.add(line_id)
+    for spans in lines.values():
+        first = spans[0]
+        classes = {c for s in spans for c in s.get("class", [])}
+        fragments = [t for t in (s.get_text(strip=True) for s in spans) if t]
 
-        if "discount" in span.get("class"):
-            # The amount is only in the text, e.g. "-0,48", spread over several spans of this line.
-            fragments = [s.get_text(strip=True) for s in soup.find_all("span", id=line_id)]
-            amount = parse_decimal([f for f in fragments if f][-1])
+        if "article" in classes:
+            previous = rows[-1] if rows else None
+            # Weighed items get a second line ("0,930 kg x 1,99 EUR/kg") with the same data-*
+            # attributes. Unlike a real line, it does not end with the tax letter.
+            if (
+                previous
+                and previous["article_code"] == first.get("data-art-id")
+                and fragments[-1] != first.get("data-tax-type")
+            ):
+                previous["is_weight"] = True
+                continue
+
+            unit_price = parse_decimal(first.get("data-unit-price"))
+            quantity = parse_decimal(first.get("data-art-quantity", "1"))  # weighed items: kg, e.g. 0,93
+            rows.append(
+                {
+                    "receipt_id": receipt["id"],
+                    "name": first.get("data-art-description"),
+                    "tax_group": first.get("data-tax-type"),
+                    "unit_price": unit_price,
+                    "quantity": quantity,
+                    "is_weight": False,
+                    "article_code": first.get("data-art-id"),
+                    "code_type": "lidl",
+                    "original_price": round(unit_price * quantity, 2),
+                    "discount": 0.0,
+                    "net_price": round(unit_price * quantity, 2),
+                    "deposit": 0.0,
+                }
+            )
+
+        elif "discount" in classes or fragments[0] == "Preisvorteil":
+            # Belongs to the article before it. The amount is the last text fragment, e.g. "-0,48".
             article = rows[-1]
-            article["discount"] += -amount
+            article["discount"] -= parse_decimal(fragments[-1])
             article["net_price"] = round(article["original_price"] - article["discount"], 2)
-            continue
 
-        unit_price = parse_decimal(span.get("data-unit-price"))
-        quantity = parse_decimal(span.get("data-art-quantity", "1")) # weighted items have non-integer quantities, e.g. 0.5 (kg)
-        rows.append(
-            {
-                "receipt_id": receipt["id"],
-                "name": span.get("data-art-description"),
-                "tax_group": span.get("data-tax-type"),
-                "unit_price": unit_price,
-                "quantity": quantity,
-                "article_code": span.get("data-art-id"),
-                "code_type": "lidl",
-                "original_price": round(unit_price * quantity, 2),
-                "discount": 0.0,
-                "net_price": round(unit_price * quantity, 2),
-            }
-        )
+        elif fragments[0] == "Pfandrückgabe":
+            # Returned bottles ("Pfandrückgabe -0,75 B"): a line of its own, not tied to an article.
+            rows.append(
+                {
+                    "receipt_id": receipt["id"],
+                    "name": "Pfandrückgabe",
+                    "tax_group": fragments[-1],
+                    "unit_price": None,
+                    "quantity": None,
+                    "is_weight": False,
+                    "article_code": None,
+                    "code_type": None,
+                    "original_price": 0.0,
+                    "discount": 0.0,
+                    "net_price": 0.0,
+                    "deposit": parse_decimal(fragments[1]),
+                }
+            )
+
+        # Anything else is skipped: the "EUR" header line and the "-3 x 0,25" detail line
+        # below a deposit return.
     return rows
 
 
