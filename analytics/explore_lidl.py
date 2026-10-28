@@ -142,9 +142,32 @@ def items_from_html(receipt: dict) -> list[dict]:
     return rows
 
 
+def items_table(raw: list[dict]) -> pd.DataFrame:
+    """One row per line item, from both receipt formats."""
+    parsers = {"NATIVE": items_from_native, "HTML": items_from_html}
+    return pd.DataFrame([row for r in raw for row in parsers[r["ticketType"]](r)])
+
+
+def check_totals(receipts: pd.DataFrame, items: pd.DataFrame) -> None:
+    """Print every receipt whose line items do not add up to the receipt total."""
+    paid = (items["net_price"] + items["deposit"]).groupby(items["receipt_id"]).sum().rename("paid")
+    compared = receipts.merge(paid, left_on="id", right_index=True, how="left")
+    compared["difference"] = compared["total"] - compared["paid"].fillna(0)
+
+    # Half a cent of tolerance for float rounding; a real error is at least one cent.
+    mismatches = compared[compared["difference"].abs() > 0.005]
+    if mismatches.empty:
+        print(f"All {len(receipts)} receipts match.")
+    else:
+        print(f"{len(mismatches)} of {len(receipts)} receipts do not match:")
+        print(mismatches[["id", "date", "ticket_type", "total", "paid", "difference"]].to_string(index=False))
+
+
 def main() -> None:
     raw = load_raw_receipts()
     receipts = receipts_table(raw)
+    items = items_table(raw)
+    check_totals(receipts, items)
 
     print(f"{len(receipts)} receipts from {receipts.date.min():%Y-%m-%d} to {receipts.date.max():%Y-%m-%d}")
     print(f"Total spent: {receipts.total.sum():.2f} EUR, average per receipt: {receipts.total.mean():.2f} EUR")
