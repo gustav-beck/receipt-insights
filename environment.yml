@@ -5,7 +5,12 @@ dependencies:
   - python=3.12
   - pandas
   - beautifulsoup4
-  - matplotlib
+  # Without the Qt GUI toolkit (plots open via Tk): conda's Qt builds conflict
+  # with PostgreSQL 18.
+  - matplotlib-base
+  # Local database server for development; same major version as in the cluster.
+  - postgresql=18
+  - psycopg
   - pip
   - pip:
       # Pinned: ingest/ uses iLidl's internal helpers, which may change without notice.
@@ -13,3 +18,5 @@ dependencies:
 variables:
   # Ignore packages from the user-wide site-packages folder.
   PYTHONNOUSERSITE: "1"
+  # Don't try Kerberos (GSSAPI) when connecting to Postgres; avoids a warning on Windows.
+  PGGSSENCMODE: disable
