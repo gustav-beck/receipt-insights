@@ -1,0 +1,49 @@
+# Builds the container image on every push to main and publishes it to the
+# GitHub Container Registry as ghcr.io/gustavbeck02/receipt-insights.
+name: image
+
+on:
+  push:
+    branches: [main]
+    # Only rebuild when something that ends up in the image changes.
+    paths:
+      - Dockerfile
+      - requirements.txt
+      - db/**
+      - ingest/**
+      - .github/workflows/image.yml
+  # Allows starting a build by hand from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read   # check out the code
+  packages: write  # push the image
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          # A short-lived token GitHub creates for this run; no secret to manage.
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Tags: "latest" and the commit SHA, so the cluster can pin an exact build.
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest
+            type=sha,format=long
+
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
