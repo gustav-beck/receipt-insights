@@ -1,0 +1,7 @@
+# Keep receipts, the local database and secrets out of the image build.
+data/
+.env
+.env.*
+secrets/
+.git/
+**/__pycache__/
