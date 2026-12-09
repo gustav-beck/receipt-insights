@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}{{ name }} · receipt-insights{% endblock %}
+
+{% block content %}
+  <p class="back"><a href="/products">← Alle Produkte</a></p>
+  <h1>{{ name }}</h1>
+  <p class="subtitle">Preis pro {{ summary.unit }}</p>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Gekauft</div>
+      <div class="kpi-value">{{ summary.count }}×</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Ausgegeben</div>
+      <div class="kpi-value">{{ summary.spent | euro }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Aktueller Preis</div>
+      <div class="kpi-value">{{ summary.last_price | euro }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Seit dem ersten Kauf ({{ summary.first_price | euro }})</div>
+      {# Price increases in red, decreases in green. #}
+      <div class="kpi-value {{ 'up' if summary.change > 0 else 'down' if summary.change < 0 else '' }}">
+        {{ "%+.0f" | format(summary.change) }} %
+      </div>
+    </div>
+  </section>
+
+  <h2>Preisverlauf</h2>
+  <div class="card chart">
+    <canvas id="price-chart"></canvas>
+  </div>
+
+  <h2>Alle Käufe</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Datum</th>
+        <th class="number">Menge</th>
+        <th class="number">Preis pro {{ summary.unit }}</th>
+        <th class="number">Rabatt</th>
+        <th class="number">Bezahlt</th>
+        <th>Markt</th>
+      </tr>
+    </thead>
+    <tbody>
+      {# Newest purchase first in the table. #}
+      {% for p in purchases | reverse %}
+        <tr>
+          <td>{{ p.purchased_at.strftime('%d.%m.%Y') }}</td>
+          <td class="number">
+            {% if p.is_weight %}{{ ("%.3f" | format(p.quantity)).replace(".", ",") }} kg{% else %}{{ p.quantity | int }}{% endif %}
+          </td>
+          <td class="number">{{ p.unit_price | euro }}</td>
+          <td class="number">{% if p.discount %}−{{ p.discount | euro }}{% endif %}</td>
+          <td class="number">{{ p.net_price | euro }}</td>
+          <td>{{ p.store }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
+
+{% block scripts %}
+  <script id="chart-data" type="application/json">{{ chart | tojson }}</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+  <!-- Teaches Chart.js to read dates, needed for a time axis. -->
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script>
+    const chart = JSON.parse(document.getElementById("chart-data").textContent);
+
+    new Chart(document.getElementById("price-chart"), {
+      type: "line",
+      data: {
+        datasets: [
+          // The regular price, with straight lines between purchases.
+          { label: "Normalpreis", data: chart.regular, borderColor: "#0050aa", backgroundColor: "#0050aa", pointRadius: 2 },
+          // What was paid, as dots only: below the line means there was a discount.
+          { label: "Bezahlt", data: chart.paid, borderColor: "#e60a14", backgroundColor: "#e60a14", showLine: false },
+        ],
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: {
+          // A real time axis: a long break between purchases takes up more space.
+          x: {
+            type: "time",
+            time: {
+              tooltipFormat: "dd.MM.yyyy",
+              displayFormats: { day: "dd.MM.yy", week: "dd.MM.yy", month: "MM/yy", quarter: "MM/yy", year: "yyyy" },
+            },
+          },
+          y: { ticks: { callback: (value) => value.toFixed(2) + " €" } },
+        },
+      },
+    });
+  </script>
+{% endblock %}

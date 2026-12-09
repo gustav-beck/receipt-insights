@@ -111,6 +111,19 @@ h2 {
   font-weight: 600;
 }
 
+/* Price went up (more expensive) or down (cheaper). */
+.kpi-value.up {
+  color: #c62828;
+}
+
+.kpi-value.down {
+  color: #2e7d32;
+}
+
+.back {
+  margin: 0 0 0.5rem;
+}
+
 .card {
   background: var(--card);
   border: 1px solid var(--border);

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Literal
 
 import psycopg
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -103,3 +103,50 @@ def products(request: Request, sort: Literal["count", "spent"] = "count"):
         """
     )
     return templates.TemplateResponse(request, "products.html", {"products": rows, "sort": sort})
+
+
+# ":path" lets the name contain a "/", which one product name does.
+@app.get("/products/{name:path}", response_class=HTMLResponse)
+def product(request: Request, name: str):
+    """One product: every purchase, and how its price changed over time."""
+    purchases = query(
+        """
+        SELECT r.purchased_at, i.quantity, i.is_weight, i.unit_price,
+               i.discount, i.net_price, s.name AS store
+        FROM receipt_items i
+        JOIN receipts r ON r.id = i.receipt_id
+        JOIN stores s ON s.id = r.store_id
+        WHERE i.kind = 'article' AND i.name = %s
+        ORDER BY r.purchased_at
+        """,
+        (name,),
+    )
+    if not purchases:
+        raise HTTPException(status_code=404, detail=f"Unknown product: {name}")
+
+    first, last = purchases[0], purchases[-1]
+    summary = {
+        "count": len(purchases),
+        "spent": sum(p["net_price"] for p in purchases),
+        "first_price": first["unit_price"],
+        "last_price": last["unit_price"],
+        "change": (last["unit_price"] / first["unit_price"] - 1) * 100,
+        "unit": "kg" if last["is_weight"] else "Stück",
+    }
+    # Points as {x: date, y: price}, so the chart can space them by real time.
+    # Regular price per piece or kg, and what was actually paid per piece or kg.
+    chart = {
+        "regular": [
+            {"x": p["purchased_at"].date().isoformat(), "y": float(p["unit_price"])}
+            for p in purchases
+        ],
+        "paid": [
+            {"x": p["purchased_at"].date().isoformat(), "y": float(p["net_price"] / p["quantity"])}
+            for p in purchases
+        ],
+    }
+    return templates.TemplateResponse(
+        request,
+        "product.html",
+        {"name": name, "summary": summary, "purchases": purchases, "chart": chart},
+    )
