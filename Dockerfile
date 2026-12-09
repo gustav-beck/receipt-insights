@@ -1,5 +1,7 @@
-# Image for the ingest pipeline: download new Lidl Plus receipts and parse
-# them into PostgreSQL. Runs as a scheduled job in the homelab cluster.
+# One image for both parts of the project in the homelab cluster:
+# - by default, the ingest pipeline (a nightly job) that downloads new Lidl
+#   Plus receipts and parses them into PostgreSQL;
+# - the web app, started with: uvicorn web.app:app --host 0.0.0.0 --port 8000
 # Minor version only, so rebuilds pick up Python and Debian security fixes.
 FROM python:3.12-slim-trixie
 
@@ -15,6 +17,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY db/ db/
 COPY ingest/ ingest/
+COPY web/ web/
 
 # Don't run as root.
 RUN useradd --create-home app

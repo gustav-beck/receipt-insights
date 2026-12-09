@@ -11,6 +11,7 @@ on:
       - requirements.txt
       - db/**
       - ingest/**
+      - web/**
       - .github/workflows/image.yml
   # Allows starting a build by hand from the Actions tab.
   workflow_dispatch:

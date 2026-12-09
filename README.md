@@ -27,7 +27,11 @@ ingest/                 everything the nightly job runs (copied into the image)
   lidl_parser.py        turns one raw receipt (old JSON or newer HTML format) into items
   parse_receipts.py     parses new receipts into tables, or quarantines them
   pipeline.sh           the job itself: migrate, export, parse
-Dockerfile              builds the image for the nightly job
+web/                    the web app (FastAPI), runs from the same image
+  static/               CSS and other files served as they are
+  templates/            HTML pages, filled in with data by Jinja
+  app.py                routes and database queries
+Dockerfile              builds the image for the nightly job and the web app
 environment.yml         conda env for development on the PC
 requirements.txt        Python packages in the image
 ```

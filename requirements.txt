@@ -1,8 +1,11 @@
-# Runtime dependencies of the container image (the ingest pipeline only).
+# Runtime dependencies of the container image (ingest pipeline and web app).
 # Development on the PC uses environment.yml, which also has analytics tools.
 beautifulsoup4==4.15.0
+fastapi==0.138.0
 # Pinned: ingest/ uses iLidl's internal helpers, which may change without notice.
 # Without the [auth] extra: the browser login only runs on the PC.
 ilidl==0.2.0
+jinja2==3.1.6
 # [binary] bundles the PostgreSQL client library, so the image needs no system packages.
 psycopg[binary]==3.3.5
+uvicorn==0.52.4
