@@ -63,6 +63,14 @@ def overview(request: Request):
         ORDER BY 1 DESC
         """
     )
+    # The chart reads left to right, so oldest month first. Chart.js needs plain
+    # numbers (JSON has no Decimal), hence float.
+    chart = {
+        "labels": [m["month"].strftime("%m/%y") for m in reversed(months)],
+        "values": [float(m["spent"]) for m in reversed(months)],
+    }
     return templates.TemplateResponse(
-        request, "overview.html", {"summary": summary, "saved": saved, "months": months}
+        request,
+        "overview.html",
+        {"summary": summary, "saved": saved, "months": months, "chart": chart},
     )

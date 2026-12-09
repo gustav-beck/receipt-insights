@@ -33,7 +33,13 @@
       </section>
 
       <h2>Pro Monat</h2>
-      <table>
+      <div class="card chart">
+        <canvas id="monthly-chart"></canvas>
+      </div>
+
+      <details>
+        <summary>Alle Monate als Tabelle</summary>
+        <table>
         <thead>
           <tr>
             <th>Monat</th>
@@ -50,7 +56,31 @@
             </tr>
           {% endfor %}
         </tbody>
-      </table>
+        </table>
+      </details>
     </main>
+
+    <!-- The chart data from Python, written into the page as JSON by Jinja. -->
+    <script id="chart-data" type="application/json">{{ chart | tojson }}</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+    <script>
+      const chart = JSON.parse(document.getElementById("chart-data").textContent);
+
+      new Chart(document.getElementById("monthly-chart"), {
+        type: "bar",
+        data: {
+          labels: chart.labels,
+          datasets: [{ label: "Ausgegeben", data: chart.values, backgroundColor: "#0050aa" }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { ticks: { callback: (value) => value + " €" } },
+          },
+        },
+      });
+    </script>
   </body>
 </html>

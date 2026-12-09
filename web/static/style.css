@@ -67,6 +67,30 @@ h2 {
   font-weight: 600;
 }
 
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+/* Chart.js fills its container, so the container decides the chart's height. */
+.chart {
+  position: relative;
+  height: 320px;
+}
+
+/* Collapsible section: the summary line is the clickable heading. */
+details {
+  margin-top: 1rem;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
