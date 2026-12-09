@@ -35,33 +35,36 @@
   </div>
 
   <h2>Alle Käufe</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Datum</th>
-        <th class="number">Menge</th>
-        <th class="number">Preis pro {{ summary.unit }}</th>
-        <th class="number">Rabatt</th>
-        <th class="number">Bezahlt</th>
-        <th>Markt</th>
-      </tr>
-    </thead>
-    <tbody>
-      {# Newest purchase first in the table. #}
-      {% for p in purchases | reverse %}
+  <div class="table-wrap">
+    <table>
+      <thead>
         <tr>
-          <td>{{ p.purchased_at.strftime('%d.%m.%Y') }}</td>
-          <td class="number">
-            {% if p.is_weight %}{{ ("%.3f" | format(p.quantity)).replace(".", ",") }} kg{% else %}{{ p.quantity | int }}{% endif %}
-          </td>
-          <td class="number">{{ p.unit_price | euro }}</td>
-          <td class="number">{% if p.discount %}−{{ p.discount | euro }}{% endif %}</td>
-          <td class="number">{{ p.net_price | euro }}</td>
-          <td>{{ p.store }}</td>
+          {# "optional" columns are hidden on phones. #}
+          <th>Datum</th>
+          <th class="number">Menge</th>
+          <th class="number">Preis pro {{ summary.unit }}</th>
+          <th class="number optional">Rabatt</th>
+          <th class="number">Bezahlt</th>
+          <th class="optional">Markt</th>
         </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {# Newest purchase first in the table. #}
+        {% for p in purchases | reverse %}
+          <tr>
+            <td>{{ p.purchased_at.strftime('%d.%m.%Y') }}</td>
+            <td class="number">
+              {% if p.is_weight %}{{ ("%.3f" | format(p.quantity)).replace(".", ",") }} kg{% else %}{{ p.quantity | int }}{% endif %}
+            </td>
+            <td class="number">{{ p.unit_price | euro }}</td>
+            <td class="number optional">{% if p.discount %}−{{ p.discount | euro }}{% endif %}</td>
+            <td class="number">{{ p.net_price | euro }}</td>
+            <td class="optional">{{ p.store }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 {% endblock %}
 
 {% block scripts %}
@@ -77,8 +80,12 @@
       type: "line",
       data: {
         datasets: [
-          // The regular price, with straight lines between purchases.
-          { label: "Normalpreis", data: chart.regular, borderColor: "#0050aa", backgroundColor: "#0050aa", pointRadius: 2 },
+          // The regular price as a smooth curve. "monotone" never overshoots the real
+          // prices, so the curve doesn't show prices that never existed.
+          {
+            label: "Normalpreis", data: chart.regular, borderColor: "#0050aa", backgroundColor: "#0050aa",
+            pointRadius: 2, cubicInterpolationMode: "monotone",
+          },
           // What was paid, as dots only: below the line means there was a discount.
           { label: "Bezahlt", data: chart.paid, borderColor: "#e60a14", backgroundColor: "#e60a14", showLine: false },
         ],

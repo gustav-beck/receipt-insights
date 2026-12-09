@@ -12,26 +12,29 @@
     <a href="/products?sort=spent" {% if sort == "spent" %}class="active"{% endif %}>Ausgaben</a>
   </p>
 
-  <table>
-    <thead>
-      <tr>
-        <th class="number">#</th>
-        <th>Produkt</th>
-        <th class="number">Einkäufe</th>
-        <th class="number">Ausgegeben</th>
-        <th class="number">Zuletzt</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for p in products %}
+  <div class="table-wrap">
+    <table>
+      <thead>
         <tr>
-          <td class="number">{{ loop.index }}</td>
-          <td><a href="/products/{{ p.name | urlencode }}">{{ p.name }}</a></td>
-          <td class="number">{{ p.receipts }}</td>
-          <td class="number">{{ p.spent | euro }}</td>
-          <td class="number">{{ p.last_bought.strftime('%d.%m.%Y') }}</td>
+          {# "optional" columns are hidden on phones. #}
+          <th class="number optional">#</th>
+          <th>Produkt</th>
+          <th class="number">Einkäufe</th>
+          <th class="number">Ausgegeben</th>
+          <th class="number optional">Zuletzt</th>
         </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td class="number optional">{{ loop.index }}</td>
+            <td><a href="/products/{{ p.name | urlencode }}">{{ p.name }}</a></td>
+            <td class="number">{{ p.receipts }}</td>
+            <td class="number">{{ p.spent | euro }}</td>
+            <td class="number optional">{{ p.last_bought.strftime('%d.%m.%Y') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 {% endblock %}
