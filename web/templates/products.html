@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Produkte · receipt-insights{% endblock %}
+
+{% block content %}
+  <h1>Produkte</h1>
+  <p class="subtitle">Die 100 Produkte, die du am {{ "häufigsten kaufst" if sort == "count" else "meisten Geld kosten" }}.</p>
+
+  <p class="sort">
+    Sortieren nach:
+    <a href="/products?sort=count" {% if sort == "count" %}class="active"{% endif %}>Häufigkeit</a>
+    <a href="/products?sort=spent" {% if sort == "spent" %}class="active"{% endif %}>Ausgaben</a>
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="number">#</th>
+        <th>Produkt</th>
+        <th class="number">Einkäufe</th>
+        <th class="number">Ausgegeben</th>
+        <th class="number">Zuletzt</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+        <tr>
+          <td class="number">{{ loop.index }}</td>
+          <td><a href="/products/{{ p.name | urlencode }}">{{ p.name }}</a></td>
+          <td class="number">{{ p.receipts }}</td>
+          <td class="number">{{ p.spent | euro }}</td>
+          <td class="number">{{ p.last_bought.strftime('%d.%m.%Y') }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

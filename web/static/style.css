@@ -22,6 +22,50 @@ body {
   line-height: 1.5;
 }
 
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Navigation bar at the top of every page. */
+.topbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar nav {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.topbar .brand {
+  font-weight: 700;
+  margin-right: auto; /* pushes the other links to the right */
+}
+
+.topbar a,
+.sort a {
+  color: var(--muted);
+}
+
+.topbar a.active,
+.sort a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sort a {
+  margin-left: 0.75rem;
+}
+
 /* Keep the content in a readable column in the middle of the screen. */
 main {
   max-width: 960px;

@@ -1,86 +1,79 @@
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>receipt-insights</title>
-    <link rel="stylesheet" href="/static/style.css">
-  </head>
-  <body>
-    <main>
-      <h1>Meine Lidl-Einkäufe</h1>
-      <p class="subtitle">
-        {{ summary.first.strftime('%d.%m.%Y') }} bis {{ summary.last.strftime('%d.%m.%Y') }}
-      </p>
+{% extends "base.html" %}
 
-      <section class="kpis">
-        <div class="kpi">
-          <div class="kpi-label">Ausgegeben</div>
-          <div class="kpi-value">{{ summary.spent | euro }}</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Einkäufe</div>
-          <div class="kpi-value">{{ summary.receipts }}</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Pro Einkauf</div>
-          <div class="kpi-value">{{ (summary.spent / summary.receipts) | euro }}</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Gespart durch Rabatte</div>
-          <div class="kpi-value">{{ saved | euro }}</div>
-        </div>
-      </section>
+{% block content %}
+  <h1>Meine Lidl-Einkäufe</h1>
+  <p class="subtitle">
+    {{ summary.first.strftime('%d.%m.%Y') }} bis {{ summary.last.strftime('%d.%m.%Y') }}
+  </p>
 
-      <h2>Pro Monat</h2>
-      <div class="card chart">
-        <canvas id="monthly-chart"></canvas>
-      </div>
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Ausgegeben</div>
+      <div class="kpi-value">{{ summary.spent | euro }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Einkäufe</div>
+      <div class="kpi-value">{{ summary.receipts }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Pro Einkauf</div>
+      <div class="kpi-value">{{ (summary.spent / summary.receipts) | euro }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gespart durch Rabatte</div>
+      <div class="kpi-value">{{ saved | euro }}</div>
+    </div>
+  </section>
 
-      <details>
-        <summary>Alle Monate als Tabelle</summary>
-        <table>
-        <thead>
+  <h2>Pro Monat</h2>
+  <div class="card chart">
+    <canvas id="monthly-chart"></canvas>
+  </div>
+
+  <details>
+    <summary>Alle Monate als Tabelle</summary>
+    <table>
+      <thead>
+        <tr>
+          <th>Monat</th>
+          <th class="number">Einkäufe</th>
+          <th class="number">Ausgegeben</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in months %}
           <tr>
-            <th>Monat</th>
-            <th class="number">Einkäufe</th>
-            <th class="number">Ausgegeben</th>
+            <td>{{ m.month.strftime('%m/%Y') }}</td>
+            <td class="number">{{ m.receipts }}</td>
+            <td class="number">{{ m.spent | euro }}</td>
           </tr>
-        </thead>
-        <tbody>
-          {% for m in months %}
-            <tr>
-              <td>{{ m.month.strftime('%m/%Y') }}</td>
-              <td class="number">{{ m.receipts }}</td>
-              <td class="number">{{ m.spent | euro }}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-        </table>
-      </details>
-    </main>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+{% endblock %}
 
-    <!-- The chart data from Python, written into the page as JSON by Jinja. -->
-    <script id="chart-data" type="application/json">{{ chart | tojson }}</script>
+{% block scripts %}
+  <!-- The chart data from Python, written into the page as JSON by Jinja. -->
+  <script id="chart-data" type="application/json">{{ chart | tojson }}</script>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
-    <script>
-      const chart = JSON.parse(document.getElementById("chart-data").textContent);
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+  <script>
+    const chart = JSON.parse(document.getElementById("chart-data").textContent);
 
-      new Chart(document.getElementById("monthly-chart"), {
-        type: "bar",
-        data: {
-          labels: chart.labels,
-          datasets: [{ label: "Ausgegeben", data: chart.values, backgroundColor: "#0050aa" }],
+    new Chart(document.getElementById("monthly-chart"), {
+      type: "bar",
+      data: {
+        labels: chart.labels,
+        datasets: [{ label: "Ausgegeben", data: chart.values, backgroundColor: "#0050aa" }],
+      },
+      options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { ticks: { callback: (value) => value + " €" } },
         },
-        options: {
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { ticks: { callback: (value) => value + " €" } },
-          },
-        },
-      });
-    </script>
-  </body>
-</html>
+      },
+    });
+  </script>
+{% endblock %}

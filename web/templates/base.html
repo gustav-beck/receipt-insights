@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}receipt-insights{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <nav>
+        <a class="brand" href="/">receipt-insights</a>
+        {# Mark the link of the current page, so it can be highlighted. #}
+        <a href="/" {% if request.url.path == "/" %}class="active"{% endif %}>Übersicht</a>
+        <a href="/products" {% if request.url.path.startswith("/products") %}class="active"{% endif %}>Produkte</a>
+      </nav>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

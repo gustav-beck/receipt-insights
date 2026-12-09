@@ -7,6 +7,7 @@ then open http://localhost:8000
 import os
 from decimal import Decimal
 from pathlib import Path
+from typing import Literal
 
 import psycopg
 from fastapi import FastAPI, Request
@@ -74,3 +75,31 @@ def overview(request: Request):
         "overview.html",
         {"summary": summary, "saved": saved, "months": months, "chart": chart},
     )
+
+
+# Allowed sort orders. The SQL comes from this fixed list, never from the URL itself,
+# so nobody can sneak their own SQL into the query.
+PRODUCT_ORDER = {
+    "count": "receipts DESC, spent DESC",
+    "spent": "spent DESC, receipts DESC",
+}
+
+
+@app.get("/products", response_class=HTMLResponse)
+def products(request: Request, sort: Literal["count", "spent"] = "count"):
+    """The 100 most bought products, by number of receipts or by money spent."""
+    rows = query(
+        f"""
+        SELECT i.name,
+               count(DISTINCT i.receipt_id) AS receipts,
+               sum(i.net_price) AS spent,
+               max(r.purchased_at) AS last_bought
+        FROM receipt_items i
+        JOIN receipts r ON r.id = i.receipt_id
+        WHERE i.kind = 'article'
+        GROUP BY i.name
+        ORDER BY {PRODUCT_ORDER[sort]}, i.name
+        LIMIT 100
+        """
+    )
+    return templates.TemplateResponse(request, "products.html", {"products": rows, "sort": sort})
