@@ -35,7 +35,14 @@ def wait_for_code(auth_url: str, timeout_minutes: int, channel: str | None) -> s
     with sync_playwright() as p:
         # channel=None uses Playwright's bundled Chromium; "chrome" or "msedge"
         # use the installed browser, which bot protection flags less often.
-        browser = p.chromium.launch(headless=False, channel=channel)
+        browser = p.chromium.launch(
+            headless=False,
+            channel=channel,
+            # Don't advertise the browser as remote-controlled (no automation banner,
+            # navigator.webdriver stays false); Lidl's bot protection blocks it otherwise.
+            ignore_default_args=["--enable-automation"],
+            args=["--disable-blink-features=AutomationControlled"],
+        )
         page = browser.new_page()
         # The redirect can show up as a request or as a Location header,
         # depending on how the browser handles the unknown URL scheme.
