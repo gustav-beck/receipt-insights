@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>receipt-insights</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <main>
+      <h1>Meine Lidl-Einkäufe</h1>
+      <p class="subtitle">
+        {{ summary.first.strftime('%d.%m.%Y') }} bis {{ summary.last.strftime('%d.%m.%Y') }}
+      </p>
+
+      <section class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">Ausgegeben</div>
+          <div class="kpi-value">{{ summary.spent | euro }}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Einkäufe</div>
+          <div class="kpi-value">{{ summary.receipts }}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pro Einkauf</div>
+          <div class="kpi-value">{{ (summary.spent / summary.receipts) | euro }}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Gespart durch Rabatte</div>
+          <div class="kpi-value">{{ saved | euro }}</div>
+        </div>
+      </section>
+
+      <h2>Pro Monat</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Monat</th>
+            <th class="number">Einkäufe</th>
+            <th class="number">Ausgegeben</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in months %}
+            <tr>
+              <td>{{ m.month.strftime('%m/%Y') }}</td>
+              <td class="number">{{ m.receipts }}</td>
+              <td class="number">{{ m.spent | euro }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>

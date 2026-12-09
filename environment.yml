@@ -11,6 +11,10 @@ dependencies:
   # Local database server for development; same major version as in the cluster.
   - postgresql=18
   - psycopg
+  # Web app: framework, server and HTML templates.
+  - fastapi
+  - uvicorn
+  - jinja2
   - pip
   - pip:
       # Pinned: ingest/ uses iLidl's internal helpers, which may change without notice.
