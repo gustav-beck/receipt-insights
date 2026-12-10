@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Kategorien · receipt-insights{% endblock %}
+
+{% block content %}
+  <h1>Kategorien</h1>
+  <p class="subtitle">Wofür du bei Lidl wie viel ausgegeben hast, insgesamt {{ total | euro }}</p>
+
+  {# One bar per category; tapping a bar jumps to its groups below. The height
+     grows with the number of categories, so the bars don't get squeezed. #}
+  <div class="card chart" style="height: {{ categories | length * 28 + 40 }}px">
+    <canvas id="category-chart"></canvas>
+  </div>
+
+  {% for c in categories %}
+    <section id="{{ c.name | slug }}">
+      <h2>{{ c.name }}</h2>
+      <p class="subtitle">{{ c.spent | euro }} · {{ "%.0f" | format(c.spent / total * 100) }} % von allem</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Gruppe</th>
+              <th class="number">Produkte</th>
+              <th class="number">Ausgegeben</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for g in c.groups %}
+              <tr>
+                <td><a href="/groups/{{ g.name | urlencode }}">{{ g.name }}</a></td>
+                <td class="number">{{ g.products }}</td>
+                <td class="number">{{ g.spent | euro }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endfor %}
+{% endblock %}
+
+{% block scripts %}
+  <script id="chart-data" type="application/json">{{ chart | tojson }}</script>
+  <script id="chart-anchors" type="application/json">{{ categories | map(attribute="name") | map("slug") | list | tojson }}</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+  <script>
+    const chart = JSON.parse(document.getElementById("chart-data").textContent);
+    const anchors = JSON.parse(document.getElementById("chart-anchors").textContent);
+
+    new Chart(document.getElementById("category-chart"), {
+      type: "bar",
+      data: {
+        labels: chart.labels,
+        datasets: [{ label: "Ausgegeben", data: chart.values, backgroundColor: "#0050aa", borderRadius: 4 }],
+      },
+      options: {
+        indexAxis: "y", // horizontal bars: long category names stay readable
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: { label: (item) => item.parsed.x.toLocaleString("de-DE", { style: "currency", currency: "EUR" }) },
+          },
+        },
+        scales: {
+          x: { ticks: { callback: (value) => value + " €" } },
+          y: { grid: { display: false } },
+        },
+        onClick: (event, bars) => {
+          if (bars.length) location.hash = anchors[bars[0].index];
+        },
+        onHover: (event, bars) => {
+          event.native.target.style.cursor = bars.length ? "pointer" : "default";
+        },
+      },
+    });
+  </script>
+{% endblock %}

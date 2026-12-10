@@ -23,6 +23,7 @@
           {# "optional" columns are hidden on phones. #}
           <th class="number optional">#</th>
           <th>Produkt</th>
+          <th class="optional">Gruppe</th>
           <th class="number">Einkäufe</th>
           <th class="number">Ausgegeben</th>
           <th class="number optional">Zuletzt</th>
@@ -33,12 +34,13 @@
           <tr>
             <td class="number optional">{{ loop.index }}</td>
             <td><a href="/products/{{ p.name | urlencode }}">{{ p.name }}</a></td>
+            <td class="optional"><a class="muted" href="/groups/{{ p.product_group | urlencode }}">{{ p.product_group }}</a></td>
             <td class="number">{{ p.receipts }}</td>
             <td class="number">{{ p.spent | euro }}</td>
             <td class="number optional">{{ p.last_bought.strftime('%d.%m.%Y') }}</td>
           </tr>
         {% else %}
-          <tr><td colspan="5" class="empty">Nichts gefunden.</td></tr>
+          <tr><td colspan="6" class="empty">Nichts gefunden.</td></tr>
         {% endfor %}
       </tbody>
     </table>

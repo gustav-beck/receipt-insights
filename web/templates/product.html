@@ -3,9 +3,20 @@
 {% block title %}{{ name }} · receipt-insights{% endblock %}
 
 {% block content %}
-  <p class="back"><a href="/products">← Alle Produkte</a></p>
+  {# Where the product sits in the catalog, each step a link. #}
+  <p class="back">
+    <a href="/categories#{{ category | slug }}">{{ category }}</a> ›
+    <a href="/groups/{{ group | urlencode }}">{{ group }}</a>
+  </p>
   <h1>{{ name }}</h1>
-  <p class="subtitle">Preis pro {{ summary.unit }}</p>
+  <p class="subtitle">
+    Preis pro {{ summary.unit }}
+    {% if summary.mixed_units %}(auch nach {{ "Stück" if summary.unit == "kg" else "Gewicht" }} gekauft, das zählt im Preis nicht mit){% endif %}
+    {# Only worth showing if the receipt said something other than the product name. #}
+    {% if receipt_names != [name] %}
+      <br>Auf dem Bon: {{ receipt_names | join(", ") }}
+    {% endif %}
+  </p>
 
   <section class="kpis">
     <div class="kpi">

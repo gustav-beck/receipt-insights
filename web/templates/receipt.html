@@ -38,7 +38,7 @@
           {% if item.kind == "article" %}
             <tr>
               <td>
-                <a href="/products/{{ item.name | urlencode }}">{{ item.name }}</a>
+                <a href="/products/{{ item.product | urlencode }}">{{ item.name }}</a>
                 {# Like on the paper receipt: quantity and unit price only when it's not just 1 piece. #}
                 {% if item.is_weight %}
                   <div class="detail">{{ ("%.3f" | format(item.quantity)).replace(".", ",") }} kg × {{ item.unit_price | euro }}/kg</div>

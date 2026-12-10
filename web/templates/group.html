@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}{{ name }} · receipt-insights{% endblock %}
+
+{% block content %}
+  <p class="back"><a href="/categories#{{ category | slug }}">← {{ category }}</a></p>
+  <h1>{{ name }}</h1>
+  <p class="subtitle">Alle Produkte der Gruppe im Vergleich</p>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Produkte</div>
+      <div class="kpi-value">{{ summary.products }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gekauft</div>
+      <div class="kpi-value">{{ summary.count }}×</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Ausgegeben</div>
+      <div class="kpi-value">{{ summary.spent | euro }}</div>
+    </div>
+  </section>
+
+  {# One chart per unit: a price per kg and a price per piece can't share an axis. #}
+  {% for c in charts %}
+    <h2>Normalpreis pro {{ c.unit }}</h2>
+    {% if c.hidden %}
+      <p class="subtitle">
+        Die {{ c.series | length }} meistgekauften Produkte; {{ c.hidden }} weitere stehen nur in der Tabelle.
+      </p>
+    {% endif %}
+    <div class="card chart">
+      <canvas id="price-chart-{{ loop.index0 }}"></canvas>
+    </div>
+  {% endfor %}
+
+  <h2>Produkte</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          {# "optional" columns are hidden on phones. #}
+          <th>Produkt</th>
+          <th class="number">Einkäufe</th>
+          <th class="number optional">Ausgegeben</th>
+          <th class="number">Aktueller Preis</th>
+          <th class="number optional">Zuletzt</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td><a href="/products/{{ p.name | urlencode }}">{{ p.name }}</a></td>
+            <td class="number">{{ p.receipts }}</td>
+            <td class="number optional">{{ p.spent | euro }}</td>
+            <td class="number">{{ p.last_price | euro }}{% if p.unit == "kg" %}/kg{% endif %}</td>
+            <td class="number optional">{{ p.last_bought.strftime('%d.%m.%Y') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script id="chart-data" type="application/json">{{ charts | tojson }}</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script>
+    const charts = JSON.parse(document.getElementById("chart-data").textContent);
+
+    // Eight colours that stay distinguishable, also with colour blindness, in
+    // this fixed order. Line 1 always gets the first colour, never a random one.
+    const COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+    const euro = (value) => value.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+
+    charts.forEach((c, i) => {
+      new Chart(document.getElementById(`price-chart-${i}`), {
+        type: "line",
+        data: {
+          datasets: c.series.map((s, j) => ({
+            label: s.label,
+            data: s.data,
+            borderColor: COLORS[j],
+            backgroundColor: COLORS[j],
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            cubicInterpolationMode: "monotone",
+          })),
+        },
+        options: {
+          maintainAspectRatio: false,
+          // Hovering anywhere shows the closest purchase, not only exactly on a dot.
+          interaction: { mode: "nearest", intersect: false },
+          plugins: {
+            // Clicking a name in the legend hides or shows that product's line.
+            legend: { position: "bottom", labels: { usePointStyle: true, boxHeight: 8 } },
+            tooltip: {
+              callbacks: { label: (item) => `${item.dataset.label}: ${euro(item.parsed.y)}` },
+            },
+          },
+          scales: {
+            x: {
+              type: "time",
+              time: {
+                tooltipFormat: "dd.MM.yyyy",
+                displayFormats: { day: "dd.MM.yy", week: "dd.MM.yy", month: "MM/yy", quarter: "MM/yy", year: "yyyy" },
+              },
+            },
+            y: { ticks: { callback: (value) => value.toFixed(2) + " €" } },
+          },
+        },
+      });
+    });
+  </script>
+{% endblock %}
