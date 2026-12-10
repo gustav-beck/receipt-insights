@@ -4,37 +4,25 @@
 
 {% block content %}
   <h1>Produkte</h1>
-  <p class="subtitle">Die 100 Produkte, die du am {{ "häufigsten kaufst" if sort == "count" else "meisten Geld kosten" }}.</p>
 
-  <p class="sort">
-    Sortieren nach:
-    <a href="/products?sort=count" {% if sort == "count" %}class="active"{% endif %}>Häufigkeit</a>
-    <a href="/products?sort=spent" {% if sort == "spent" %}class="active"{% endif %}>Ausgaben</a>
-  </p>
+  {# Without JavaScript this is a normal form: Enter loads /products?q=...
+     With HTMX, every keystroke (after a short pause) fetches only the results
+     and swaps them into #product-results, and the URL is updated so the search
+     survives a reload or a shared link. #}
+  <form class="search" action="/products" method="get"
+        hx-get="/products"
+        hx-trigger="input delay:250ms, submit"
+        hx-target="#product-results"
+        hx-swap="outerHTML"
+        hx-push-url="true">
+    <input type="search" name="q" value="{{ q }}" placeholder="Produkt suchen, z. B. Pesto"
+           autocomplete="off" aria-label="Produkt suchen">
+    <input type="hidden" name="sort" value="{{ sort }}">
+  </form>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          {# "optional" columns are hidden on phones. #}
-          <th class="number optional">#</th>
-          <th>Produkt</th>
-          <th class="number">Einkäufe</th>
-          <th class="number">Ausgegeben</th>
-          <th class="number optional">Zuletzt</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for p in products %}
-          <tr>
-            <td class="number optional">{{ loop.index }}</td>
-            <td><a href="/products/{{ p.name | urlencode }}">{{ p.name }}</a></td>
-            <td class="number">{{ p.receipts }}</td>
-            <td class="number">{{ p.spent | euro }}</td>
-            <td class="number optional">{{ p.last_bought.strftime('%d.%m.%Y') }}</td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  {% include "_product_results.html" %}
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"></script>
 {% endblock %}

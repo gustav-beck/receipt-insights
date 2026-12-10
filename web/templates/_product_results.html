@@ -1,0 +1,46 @@
+{# The part of the products page that changes while searching. products.html
+   includes it, and HTMX requests get only this part (see app.py). #}
+<div id="product-results">
+  <p class="subtitle">
+    {% if q %}
+      {{ products | length }} Treffer für „{{ q }}“
+    {% else %}
+      Alle {{ products | length }} Produkte, die du je gekauft hast
+    {% endif %}
+  </p>
+
+  <p class="sort">
+    Sortieren nach:
+    {# Keep the search when switching the order. #}
+    <a href="/products?sort=count&q={{ q | urlencode }}" {% if sort == "count" %}class="active"{% endif %}>Häufigkeit</a>
+    <a href="/products?sort=spent&q={{ q | urlencode }}" {% if sort == "spent" %}class="active"{% endif %}>Ausgaben</a>
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          {# "optional" columns are hidden on phones. #}
+          <th class="number optional">#</th>
+          <th>Produkt</th>
+          <th class="number">Einkäufe</th>
+          <th class="number">Ausgegeben</th>
+          <th class="number optional">Zuletzt</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td class="number optional">{{ loop.index }}</td>
+            <td><a href="/products/{{ p.name | urlencode }}">{{ p.name }}</a></td>
+            <td class="number">{{ p.receipts }}</td>
+            <td class="number">{{ p.spent | euro }}</td>
+            <td class="number optional">{{ p.last_bought.strftime('%d.%m.%Y') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="empty">Nichts gefunden.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

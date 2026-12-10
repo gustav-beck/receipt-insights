@@ -66,6 +66,32 @@ a:hover {
   margin-left: 0.75rem;
 }
 
+/* Search field above the product list. */
+.search {
+  margin-top: 1rem;
+}
+
+.search input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font: inherit;
+  font-size: 1rem; /* 16px or more, otherwise phones zoom in when tapping it */
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.search input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Table row shown when a search finds nothing. */
+.empty {
+  color: var(--muted);
+  text-align: center;
+}
+
 /* Keep the content in a readable column in the middle of the screen. */
 main {
   max-width: 960px;

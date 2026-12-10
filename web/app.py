@@ -86,8 +86,9 @@ PRODUCT_ORDER = {
 
 
 @app.get("/products", response_class=HTMLResponse)
-def products(request: Request, sort: Literal["count", "spent"] = "count"):
-    """The 100 most bought products, by number of receipts or by money spent."""
+def products(request: Request, sort: Literal["count", "spent"] = "count", q: str = ""):
+    """All products (capped at 1000), optionally only those whose name contains q."""
+    q = q.strip()
     rows = query(
         f"""
         SELECT i.name,
@@ -96,13 +97,21 @@ def products(request: Request, sort: Literal["count", "spent"] = "count"):
                max(r.purchased_at) AS last_bought
         FROM receipt_items i
         JOIN receipts r ON r.id = i.receipt_id
-        WHERE i.kind = 'article'
+        WHERE i.kind = 'article' AND i.name ILIKE %s
         GROUP BY i.name
         ORDER BY {PRODUCT_ORDER[sort]}, i.name
-        LIMIT 100
-        """
+        LIMIT 1000
+        """,
+        # ILIKE ignores upper/lower case; "%" matches anything, so "%pesto%" finds
+        # every name containing "pesto". An empty search becomes "%%" = everything.
+        (f"%{q}%",),
     )
-    return templates.TemplateResponse(request, "products.html", {"products": rows, "sort": sort})
+    context = {"products": rows, "sort": sort, "q": q}
+    # HTMX marks its requests with this header. It only needs the results to swap
+    # into the page, a normal visit gets the whole page.
+    if request.headers.get("HX-Request"):
+        return templates.TemplateResponse(request, "_product_results.html", context)
+    return templates.TemplateResponse(request, "products.html", context)
 
 
 # ":path" lets the name contain a "/", which one product name does.
