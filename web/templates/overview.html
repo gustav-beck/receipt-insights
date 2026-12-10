@@ -44,7 +44,7 @@
       <tbody>
         {% for m in months %}
           <tr>
-            <td>{{ m.month.strftime('%m/%Y') }}</td>
+            <td><a href="/receipts#month-{{ m.month.strftime('%Y-%m') }}">{{ m.month | month_name }}</a></td>
             <td class="number">{{ m.receipts }}</td>
             <td class="number">{{ m.spent | euro }}</td>
           </tr>
@@ -72,6 +72,14 @@
       options: {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
+        // Tapping a bar opens that month's receipts.
+        onClick: (event, bars) => {
+          if (bars.length) location.href = "/receipts#month-" + chart.months[bars[0].index];
+        },
+        // Hand cursor over a bar, so it's clear it can be clicked.
+        onHover: (event, bars) => {
+          event.native.target.style.cursor = bars.length ? "pointer" : "default";
+        },
         scales: {
           y: { ticks: { callback: (value) => value + " €" } },
         },

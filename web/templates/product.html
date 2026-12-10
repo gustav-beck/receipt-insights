@@ -52,7 +52,7 @@
         {# Newest purchase first in the table. #}
         {% for p in purchases | reverse %}
           <tr>
-            <td>{{ p.purchased_at.strftime('%d.%m.%Y') }}</td>
+            <td><a href="/receipts/{{ p.receipt_id }}">{{ p.purchased_at.strftime('%d.%m.%Y') }}</a></td>
             <td class="number">
               {% if p.is_weight %}{{ ("%.3f" | format(p.quantity)).replace(".", ",") }} kg{% else %}{{ p.quantity | int }}{% endif %}
             </td>

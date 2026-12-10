@@ -215,6 +215,46 @@ tbody tr:hover {
   background: var(--highlight);
 }
 
+/* A single receipt: tighter rows without lines, like the paper one. */
+.bon td {
+  border-bottom: none;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+/* Small grey line under an item, e.g. "0,512 kg × 2,40 €/kg". */
+.bon .detail {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Discount and deposit lines belonging to the item above, indented. */
+.bon .sub td {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.bon .sub td:first-child {
+  padding-left: 2rem;
+}
+
+/* Money saved or given back. */
+.saving {
+  color: #2e7d32;
+}
+
+/* More specific than ".bon .sub td" above, so green wins over grey. */
+.bon .sub td.saving {
+  color: #2e7d32;
+}
+
+.bon tfoot td {
+  border-top: 2px solid var(--border);
+  font-weight: 700;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
 /* Phones: everything a bit tighter, and less important columns hidden. */
 @media (max-width: 600px) {
   main {
@@ -224,6 +264,15 @@ tbody tr:hover {
   .topbar nav {
     gap: 1rem;
     padding: 0.75rem;
+  }
+
+  /* Not enough room for the name and three links; "Übersicht" leads home anyway. */
+  .topbar .brand {
+    display: none;
+  }
+
+  .bon .sub td:first-child {
+    padding-left: 1.25rem;
   }
 
   .kpis {

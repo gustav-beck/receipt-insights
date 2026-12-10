@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Einkäufe · receipt-insights{% endblock %}
+
+{% block content %}
+  <h1>Einkäufe</h1>
+  <p class="subtitle">Alle {{ count }} Bons, die neuesten zuerst</p>
+
+  {% for m in months %}
+    {# The id is a jump target: /receipts#month-2026-12 scrolls straight here. #}
+    <section id="month-{{ m.month.strftime('%Y-%m') }}" class="month">
+      <h2>{{ m.month | month_name }}</h2>
+      <p class="subtitle">{{ m.receipts | length }} {{ "Einkauf" if m.receipts | length == 1 else "Einkäufe" }} · {{ m.spent | euro }}</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              {# "optional" columns are hidden on phones. #}
+              <th>Datum</th>
+              <th class="optional">Markt</th>
+              <th class="number">Artikel</th>
+              <th class="number optional">Gespart</th>
+              <th class="number">Summe</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in m.receipts %}
+              <tr>
+                <td>
+                  <a href="/receipts/{{ r.id }}">
+                    {{ r.purchased_at | weekday }} {{ r.purchased_at.strftime('%d.%m.') }}, {{ r.purchased_at.strftime('%H:%M') }}
+                  </a>
+                </td>
+                <td class="optional">{{ r.store }}</td>
+                <td class="number">{{ r.articles }}</td>
+                <td class="number optional">{% if r.saved %}{{ r.saved | euro }}{% endif %}</td>
+                <td class="number">{{ r.total | euro }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endfor %}
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% set day = receipt.purchased_at %}
+
+{% block title %}Einkauf {{ day.strftime('%d.%m.%Y') }} · receipt-insights{% endblock %}
+
+{% block content %}
+  {# Back to the list, scrolled to this receipt's month. #}
+  <p class="back"><a href="/receipts#month-{{ day.strftime('%Y-%m') }}">← Alle Einkäufe</a></p>
+  <h1>Einkauf am {{ day | weekday }} {{ day.strftime('%d.%m.%Y') }}</h1>
+  <p class="subtitle">
+    {{ day.strftime('%H:%M') }} Uhr · Lidl {{ receipt.store }},
+    {{ receipt.address }}, {{ receipt.postal_code }} {{ receipt.locality }}
+  </p>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Summe</div>
+      <div class="kpi-value">{{ receipt.total | euro }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Artikel</div>
+      <div class="kpi-value">{{ summary.articles }}</div>
+    </div>
+    {% if summary.saved %}
+      <div class="kpi">
+        <div class="kpi-label">Gespart</div>
+        <div class="kpi-value down">{{ summary.saved | euro }}</div>
+      </div>
+    {% endif %}
+  </section>
+
+  <h2>Bon</h2>
+  <div class="table-wrap">
+    <table class="bon">
+      <tbody>
+        {% for item in items %}
+          {% if item.kind == "article" %}
+            <tr>
+              <td>
+                <a href="/products/{{ item.name | urlencode }}">{{ item.name }}</a>
+                {# Like on the paper receipt: quantity and unit price only when it's not just 1 piece. #}
+                {% if item.is_weight %}
+                  <div class="detail">{{ ("%.3f" | format(item.quantity)).replace(".", ",") }} kg × {{ item.unit_price | euro }}/kg</div>
+                {% elif item.quantity != 1 %}
+                  <div class="detail">{{ item.quantity | int }} × {{ item.unit_price | euro }}</div>
+                {% endif %}
+              </td>
+              <td class="number">{{ item.original_price | euro }}</td>
+            </tr>
+            {% for d in item.discounts %}
+              <tr class="sub">
+                <td>{{ d.description }}</td>
+                <td class="number saving">−{{ d.amount | euro }}</td>
+              </tr>
+            {% endfor %}
+            {% if item.deposit %}
+              <tr class="sub">
+                <td>Pfand</td>
+                <td class="number">{{ item.deposit | euro }}</td>
+              </tr>
+            {% endif %}
+          {% else %}
+            {# Deposit return: money back for empty bottles, so a negative amount. #}
+            <tr>
+              <td>{{ item.name }}</td>
+              <td class="number saving">{{ item.deposit | euro }}</td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>Summe</td>
+          <td class="number">{{ receipt.total | euro }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+{% endblock %}

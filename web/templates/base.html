@@ -12,6 +12,7 @@
         <a class="brand" href="/">receipt-insights</a>
         {# Mark the link of the current page, so it can be highlighted. #}
         <a href="/" {% if request.url.path == "/" %}class="active"{% endif %}>Übersicht</a>
+        <a href="/receipts" {% if request.url.path.startswith("/receipts") %}class="active"{% endif %}>Einkäufe</a>
         <a href="/products" {% if request.url.path.startswith("/products") %}class="active"{% endif %}>Produkte</a>
       </nav>
     </header>

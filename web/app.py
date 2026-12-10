@@ -5,7 +5,9 @@ then open http://localhost:8000
 """
 
 import os
+from datetime import date
 from decimal import Decimal
+from itertools import groupby
 from pathlib import Path
 from typing import Literal
 
@@ -30,8 +32,25 @@ def euro(value: Decimal) -> str:
     return f"{value:,.2f} €".replace(",", "_").replace(".", ",").replace("_", ".")
 
 
-# Makes {{ value | euro }} available in templates.
+MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni",
+          "Juli", "August", "September", "Oktober", "November", "Dezember"]
+WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+
+
+def month_name(value: date) -> str:
+    """German month and year: 2026-12-01 -> 'Dezember 2026'."""
+    return f"{MONTHS[value.month - 1]} {value.year}"
+
+
+def weekday(value: date) -> str:
+    """Short German weekday: 2026-12-07 -> 'Mo'."""
+    return WEEKDAYS[value.weekday()]
+
+
+# Makes {{ value | euro }} etc. available in templates.
 templates.env.filters["euro"] = euro
+templates.env.filters["month_name"] = month_name
+templates.env.filters["weekday"] = weekday
 
 
 def query(sql: str, params: tuple = ()) -> list[dict]:
@@ -69,11 +88,94 @@ def overview(request: Request):
     chart = {
         "labels": [m["month"].strftime("%m/%y") for m in reversed(months)],
         "values": [float(m["spent"]) for m in reversed(months)],
+        # Which month a bar is, so clicking it can jump to that month's receipts.
+        "months": [m["month"].strftime("%Y-%m") for m in reversed(months)],
     }
     return templates.TemplateResponse(
         request,
         "overview.html",
         {"summary": summary, "saved": saved, "months": months, "chart": chart},
+    )
+
+
+@app.get("/receipts", response_class=HTMLResponse)
+def receipts(request: Request):
+    """Every shopping trip, newest first, grouped by month."""
+    rows = query(
+        """
+        SELECT r.id,
+               r.purchased_at AT TIME ZONE 'Europe/Berlin' AS purchased_at,
+               r.total,
+               s.name AS store,
+               -- Not "items": in templates r.items would be the dict method, not this value.
+               count(i.id) FILTER (WHERE i.kind = 'article') AS articles,
+               coalesce(sum(i.discount), 0) AS saved
+        FROM receipts r
+        JOIN stores s ON s.id = r.store_id
+        -- LEFT JOIN keeps a receipt even if it had no items (e.g. only a deposit return).
+        LEFT JOIN receipt_items i ON i.receipt_id = r.id
+        GROUP BY r.id, s.name
+        ORDER BY r.purchased_at DESC
+        """
+    )
+    # The rows are sorted by date, so groupby can cut them into months in one pass:
+    # [{"month": 2026-12-01, "receipts": [...], "spent": ...}, {"month": 2026-11-01, ...}]
+    months = []
+    for month, group in groupby(rows, key=lambda r: r["purchased_at"].date().replace(day=1)):
+        group = list(group)
+        months.append({"month": month, "receipts": group, "spent": sum(r["total"] for r in group)})
+    return templates.TemplateResponse(
+        request, "receipts.html", {"months": months, "count": len(rows)}
+    )
+
+
+@app.get("/receipts/{receipt_id}", response_class=HTMLResponse)
+def receipt(request: Request, receipt_id: str):
+    """One receipt, line by line like the paper one."""
+    found = query(
+        """
+        SELECT r.id,
+               r.purchased_at AT TIME ZONE 'Europe/Berlin' AS purchased_at,
+               r.total,
+               s.name AS store, s.address, s.postal_code, s.locality
+        FROM receipts r
+        JOIN stores s ON s.id = r.store_id
+        WHERE r.id = %s
+        """,
+        (receipt_id,),
+    )
+    if not found:
+        raise HTTPException(status_code=404, detail=f"Unknown receipt: {receipt_id}")
+
+    items = query(
+        """
+        SELECT id, kind, name, quantity, is_weight, unit_price, original_price, discount, deposit
+        FROM receipt_items
+        WHERE receipt_id = %s
+        ORDER BY line_no
+        """,
+        (receipt_id,),
+    )
+    discounts = query(
+        """
+        SELECT d.item_id, d.description, d.amount
+        FROM item_discounts d
+        JOIN receipt_items i ON i.id = d.item_id
+        WHERE i.receipt_id = %s
+        ORDER BY d.id
+        """,
+        (receipt_id,),
+    )
+    # Hang each discount under its item, so the template can print it right below.
+    for item in items:
+        item["discounts"] = [d for d in discounts if d["item_id"] == item["id"]]
+
+    summary = {
+        "articles": sum(1 for i in items if i["kind"] == "article"),
+        "saved": sum(i["discount"] for i in items),
+    }
+    return templates.TemplateResponse(
+        request, "receipt.html", {"receipt": found[0], "items": items, "summary": summary}
     )
 
 
@@ -120,7 +222,7 @@ def product(request: Request, name: str):
     """One product: every purchase, and how its price changed over time."""
     purchases = query(
         """
-        SELECT r.purchased_at, i.quantity, i.is_weight, i.unit_price,
+        SELECT r.id AS receipt_id, r.purchased_at, i.quantity, i.is_weight, i.unit_price,
                i.discount, i.net_price, s.name AS store
         FROM receipt_items i
         JOIN receipts r ON r.id = i.receipt_id
