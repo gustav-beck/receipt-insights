@@ -9,6 +9,7 @@ on:
     paths:
       - Dockerfile
       - requirements.txt
+      - catalog/**
       - db/**
       - ingest/**
       - web/**
