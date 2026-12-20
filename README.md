@@ -1,5 +1,7 @@
 # receipt-insights
 
+[![tests](https://github.com/gustav-beck/receipt-insights/actions/workflows/tests.yml/badge.svg)](https://github.com/gustav-beck/receipt-insights/actions/workflows/tests.yml)
+
 Imports Lidl Plus receipts into PostgreSQL and shows what was bought, what it cost
 and how prices change over time. A personal project: it runs on my own receipts as a
 nightly job and a small web app in my [homelab](https://github.com/gustav-beck/homelab)
@@ -69,6 +71,7 @@ catalog/        product catalog as CSV: receipt name → product → group → c
 db/             SQL migrations and the script that applies them
 demo/           made-up receipts and the script that generates them
 ingest/         the nightly job: download, parse, load the catalog
+tests/          parser tests, also run against every demo receipt
 web/            the web app: routes, HTML templates, CSS
 compose.yaml    the demo setup
 Dockerfile      one image for the nightly job and the web app
@@ -78,6 +81,7 @@ Dockerfile      one image for the nightly job and the web app
 
 - Conda env from `environment.yml`, includes a local PostgreSQL 18
 - `DATABASE_URL` selects the database; default is the local server
+- `pytest` runs the tests
 - Without Docker, the demo runs like this in the conda env:
 
 ```

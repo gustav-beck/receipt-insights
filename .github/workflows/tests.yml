@@ -1,0 +1,41 @@
+# Runs the tests and starts the demo on every push to main and every pull request.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  parser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - run: pytest
+
+  # The quickstart from the README: build the image, load the demo receipts, serve the pages.
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the demo
+        run: docker compose up --build --detach web
+      - name: Check that the pages answer
+        run: |
+          for attempt in $(seq 30); do
+            curl --silent --fail http://localhost:8000/ > /dev/null && break
+            sleep 2
+          done
+          curl --silent --fail http://localhost:8000/ | grep "Lidl-Eink"
+          curl --silent --fail "http://localhost:8000/products/Deutsche%20Markenbutter" | grep "Preisverlauf"
+      - name: Show the logs
+        if: failure()
+        run: docker compose logs

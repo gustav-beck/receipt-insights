@@ -1,0 +1,5 @@
+# Settings for the tests only; the project itself is not a package.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The ingest scripts import each other by name, as when run from that folder.
+pythonpath = ["ingest"]
