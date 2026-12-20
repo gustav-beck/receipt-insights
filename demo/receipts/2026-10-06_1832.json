@@ -1,0 +1,66 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920261006183210000084",
+  "date": "2026-10-06T18:32:55",
+  "totalAmount": 4.77,
+  "totalAmountString": "4,77",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "1,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,29",
+      "name": "Zitronen Bio",
+      "taxGroupName": "B",
+      "codeInput": "2034629503593",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Kichererbsen",
+      "taxGroupName": "B",
+      "codeInput": "2030387862993",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Speisekartoffeln",
+      "taxGroupName": "B",
+      "codeInput": "2025491507851",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,31",
+      "taxableAmount": "4,77",
+      "netAmount": "4,46"
+    }
+  ]
+}

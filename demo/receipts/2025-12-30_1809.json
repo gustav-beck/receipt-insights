@@ -1,0 +1,78 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920251230180920000009",
+  "date": "2025-12-30T18:09:17",
+  "totalAmount": 5.56,
+  "totalAmountString": "5,56",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Speisekartoffeln",
+      "taxGroupName": "B",
+      "codeInput": "2025491507851",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,09",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,09",
+      "name": "Salatgurke",
+      "taxGroupName": "B",
+      "codeInput": "2039456709302",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,79",
+      "name": "Naturjoghurt 3,5%",
+      "taxGroupName": "B",
+      "codeInput": "2071569800270",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Weizentoast",
+      "taxGroupName": "B",
+      "codeInput": "2080432789246",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,36",
+      "taxableAmount": "5,56",
+      "netAmount": "5,20"
+    }
+  ]
+}

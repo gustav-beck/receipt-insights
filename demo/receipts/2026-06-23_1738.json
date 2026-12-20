@@ -1,0 +1,90 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260623173820000056",
+  "date": "2026-06-23T17:38:27",
+  "totalAmount": 9.35,
+  "totalAmountString": "9,35",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Erdbeeren 500g",
+      "taxGroupName": "B",
+      "codeInput": "2088634229121",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,05",
+      "quantity": "2",
+      "isWeight": false,
+      "originalAmount": "2,10",
+      "name": "H-Milch 1,5%",
+      "taxGroupName": "B",
+      "codeInput": "2092862514576",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "2",
+      "isWeight": false,
+      "originalAmount": "1,58",
+      "name": "Mozzarella 125g",
+      "taxGroupName": "B",
+      "codeInput": "2064436557542",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Vollmilchschokolade",
+      "taxGroupName": "B",
+      "codeInput": "2090376587233",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,69",
+      "name": "Gr.Feta/Hirtenk",
+      "taxGroupName": "B",
+      "codeInput": "2020420766932",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,61",
+      "taxableAmount": "9,35",
+      "netAmount": "8,74"
+    }
+  ]
+}

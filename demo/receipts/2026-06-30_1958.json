@@ -1,0 +1,109 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260630195820000059",
+  "date": "2026-06-30T19:58:08",
+  "totalAmount": 17.36,
+  "totalAmountString": "17,36",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "1,39",
+      "quantity": "1,112",
+      "isWeight": true,
+      "originalAmount": "1,55",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "6,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "6,49",
+      "name": "Olivenöl 750ml",
+      "taxGroupName": "B",
+      "codeInput": "2011475659124",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Gem. Hackfl. 500g",
+      "taxGroupName": "B",
+      "codeInput": "2085527680875",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,39",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,39",
+      "name": "Orangensaft 1l",
+      "taxGroupName": "A",
+      "codeInput": "2023473457747",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,29",
+      "name": "Fr.Vollmilch 3,5%",
+      "taxGroupName": "B",
+      "codeInput": "2086578913000",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,05",
+      "quantity": "3",
+      "isWeight": false,
+      "originalAmount": "3,15",
+      "name": "H-Milch 1,5%",
+      "taxGroupName": "B",
+      "codeInput": "2092862514576",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "0,22",
+      "taxableAmount": "1,39",
+      "netAmount": "1,17"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "1,04",
+      "taxableAmount": "15,97",
+      "netAmount": "14,93"
+    }
+  ]
+}

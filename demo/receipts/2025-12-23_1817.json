@@ -1,0 +1,102 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920251223181710000006",
+  "date": "2025-12-23T18:17:28",
+  "totalAmount": 13.17,
+  "totalAmountString": "13,17",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "2,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,79",
+      "name": "Freilandeier 10er",
+      "taxGroupName": "B",
+      "codeInput": "2038481645629",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Dt. Markenbutter",
+      "taxGroupName": "B",
+      "codeInput": "2029988542503",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,89",
+      "name": "Fusilli",
+      "taxGroupName": "B",
+      "codeInput": "2088402104856",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,79",
+      "name": "Knoblauch",
+      "taxGroupName": "B",
+      "codeInput": "2029894958437",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "4,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "4,99",
+      "name": "Kaffee gemahlen",
+      "taxGroupName": "B",
+      "codeInput": "2074486540985",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "4,19",
+      "quantity": "0,458",
+      "isWeight": true,
+      "originalAmount": "1,92",
+      "name": "Tomaten Strauch",
+      "taxGroupName": "B",
+      "codeInput": "82668",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,86",
+      "taxableAmount": "13,17",
+      "netAmount": "12,31"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260106185820000012",
+  "date": "2026-01-06T18:58:34",
+  "totalAmount": 21.81,
+  "totalAmountString": "21,81",
+  "totalDiscount": "0,34",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Parmigiano Regg.",
+      "taxGroupName": "B",
+      "codeInput": "2062082958751",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Dt. Markenbutter",
+      "taxGroupName": "B",
+      "codeInput": "2029988542503",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,69",
+      "name": "Gr.Feta/Hirtenk",
+      "taxGroupName": "B",
+      "codeInput": "2020420766932",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,34"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "0,948",
+      "isWeight": true,
+      "originalAmount": "1,13",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,09",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,09",
+      "name": "Salatgurke",
+      "taxGroupName": "B",
+      "codeInput": "2039456709302",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "9,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "9,99",
+      "name": "Olivenöl 750ml",
+      "taxGroupName": "B",
+      "codeInput": "2011475659124",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "3",
+      "isWeight": false,
+      "originalAmount": "2,97",
+      "name": "H-Milch 1,5%",
+      "taxGroupName": "B",
+      "codeInput": "2092862514576",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "1,43",
+      "taxableAmount": "21,81",
+      "netAmount": "20,38"
+    }
+  ]
+}

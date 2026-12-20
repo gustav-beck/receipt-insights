@@ -2,9 +2,9 @@
   "ticketType": "NATIVE",
   "id": "9920251216193920000004",
   "date": "2025-12-16T19:39:44",
-  "totalAmount": 24.31,
-  "totalAmountString": "24,31",
-  "totalDiscount": "0,00",
+  "totalAmount": 23.79,
+  "totalAmountString": "23,79",
+  "totalDiscount": "0,30",
   "store": {
     "id": "DEMO-02",
     "name": "Musterstadt-Süd",
@@ -18,22 +18,27 @@
   },
   "itemsLine": [
     {
-      "currentUnitPrice": "0,99",
+      "currentUnitPrice": "1,29",
       "quantity": "1",
       "isWeight": false,
-      "originalAmount": "0,99",
+      "originalAmount": "1,29",
       "name": "Gnocchi",
       "taxGroupName": "B",
       "codeInput": "2013027139481",
-      "discounts": [],
+      "discounts": [
+        {
+          "description": "Preisvorteil",
+          "amount": "0,30"
+        }
+      ],
       "deposit": null,
       "giftSerialNumber": null
     },
     {
       "currentUnitPrice": "3,89",
-      "quantity": "0,649",
+      "quantity": "0,665",
       "isWeight": true,
-      "originalAmount": "2,52",
+      "originalAmount": "2,59",
       "name": "Tomaten Strauch",
       "taxGroupName": "B",
       "codeInput": "82668",
@@ -79,9 +84,9 @@
     },
     {
       "currentUnitPrice": "1,19",
-      "quantity": "1,002",
+      "quantity": "1,302",
       "isWeight": true,
-      "originalAmount": "1,19",
+      "originalAmount": "1,55",
       "name": "Bananen",
       "taxGroupName": "B",
       "codeInput": "79276",
@@ -133,9 +138,9 @@
     },
     {
       "currentUnitPrice": "3,49",
-      "quantity": "0,622",
+      "quantity": "0,349",
       "isWeight": true,
-      "originalAmount": "2,17",
+      "originalAmount": "1,22",
       "name": "Zucchini",
       "taxGroupName": "B",
       "codeInput": "44194",
@@ -167,9 +172,9 @@
     {
       "taxGroupName": "B",
       "percentage": "7,00",
-      "amount": "1,52",
-      "taxableAmount": "23,27",
-      "netAmount": "21,75"
+      "amount": "1,49",
+      "taxableAmount": "22,75",
+      "netAmount": "21,26"
     }
   ]
 }

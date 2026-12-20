@@ -1,0 +1,66 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260917184120000079",
+  "date": "2026-09-17T18:41:09",
+  "totalAmount": 12.06,
+  "totalAmountString": "12,06",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "2",
+      "isWeight": false,
+      "originalAmount": "1,58",
+      "name": "Mozzarella 125g",
+      "taxGroupName": "B",
+      "codeInput": "2064436557542",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "6,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "6,99",
+      "name": "Kaffee gemahlen",
+      "taxGroupName": "B",
+      "codeInput": "2074486540985",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Gem. Hackfl. 500g",
+      "taxGroupName": "B",
+      "codeInput": "2085527680875",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,79",
+      "taxableAmount": "12,06",
+      "netAmount": "11,27"
+    }
+  ]
+}

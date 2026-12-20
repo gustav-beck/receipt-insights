@@ -1,0 +1,125 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260609174320000052",
+  "date": "2026-06-09T17:43:32",
+  "totalAmount": 15.08,
+  "totalAmountString": "15,08",
+  "totalDiscount": "1,17",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "6",
+      "isWeight": false,
+      "originalAmount": "4,74",
+      "name": "Pils 0,5l",
+      "taxGroupName": "A",
+      "codeInput": "2073858472609",
+      "discounts": [],
+      "deposit": {
+        "quantity": "6",
+        "taxGroupName": "A",
+        "amount": "0,48",
+        "description": "Pfand",
+        "unitPrice": "0,08"
+      },
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,59",
+      "quantity": "3",
+      "isWeight": false,
+      "originalAmount": "1,77",
+      "name": "Butter-Croissa.",
+      "taxGroupName": "B",
+      "codeInput": "2084779380628",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,09",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,09",
+      "name": "Fusilli",
+      "taxGroupName": "B",
+      "codeInput": "2088402104856",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,29",
+      "name": "Zwiebeln gelb",
+      "taxGroupName": "B",
+      "codeInput": "2026340797388",
+      "discounts": [
+        {
+          "description": "Preisvorteil",
+          "amount": "0,30"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,99",
+      "name": "Spargel weiß 500g",
+      "taxGroupName": "B",
+      "codeInput": "2005406551651",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,89",
+      "name": "Freilandeier 10er",
+      "taxGroupName": "B",
+      "codeInput": "2038481645629",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,87"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "0,83",
+      "taxableAmount": "5,22",
+      "netAmount": "4,39"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,65",
+      "taxableAmount": "9,86",
+      "netAmount": "9,21"
+    }
+  ]
+}

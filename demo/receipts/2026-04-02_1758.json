@@ -1,0 +1,124 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260402175820000037",
+  "date": "2026-04-02T17:58:14",
+  "totalAmount": 16.37,
+  "totalAmountString": "16,37",
+  "totalDiscount": "0,87",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "6,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "6,99",
+      "name": "Spargel weiß 500g",
+      "taxGroupName": "B",
+      "codeInput": "2005406551651",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,69",
+      "name": "Bio Baby Spinat",
+      "taxGroupName": "B",
+      "codeInput": "2044748819574",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Weizentoast",
+      "taxGroupName": "B",
+      "codeInput": "2080432789246",
+      "discounts": [
+        {
+          "description": "Preisvorteil",
+          "amount": "0,30"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,29",
+      "name": "Barilla Fusilli",
+      "taxGroupName": "B",
+      "codeInput": "2038578741372",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,57"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "4,09",
+      "quantity": "0,615",
+      "isWeight": true,
+      "originalAmount": "2,52",
+      "name": "Tomaten Strauch",
+      "taxGroupName": "B",
+      "codeInput": "82668",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Sitzhase Vollmilch",
+      "taxGroupName": "B",
+      "codeInput": "2040186463690",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "0,898",
+      "isWeight": true,
+      "originalAmount": "1,07",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "1,07",
+      "taxableAmount": "16,37",
+      "netAmount": "15,30"
+    }
+  ]
+}

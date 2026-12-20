@@ -1,0 +1,66 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920261008181120000085",
+  "date": "2026-10-08T18:11:01",
+  "totalAmount": 4.57,
+  "totalAmountString": "4,57",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Möhren 1kg",
+      "taxGroupName": "B",
+      "codeInput": "2059885697071",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,89",
+      "name": "Pfefferminztee",
+      "taxGroupName": "B",
+      "codeInput": "2026949855230",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Barilla Fusilli",
+      "taxGroupName": "B",
+      "codeInput": "2038578741372",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,30",
+      "taxableAmount": "4,57",
+      "netAmount": "4,27"
+    }
+  ]
+}

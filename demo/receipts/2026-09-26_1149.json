@@ -1,0 +1,172 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260926114910000082",
+  "date": "2026-09-26T11:49:00",
+  "totalAmount": 33.43,
+  "totalAmountString": "33,43",
+  "totalDiscount": "0,83",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "1,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,89",
+      "name": "Dt. Markenbutter",
+      "taxGroupName": "B",
+      "codeInput": "2029988542503",
+      "discounts": [
+        {
+          "description": "Preisvorteil",
+          "amount": "0,50"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Pesto Genovese",
+      "taxGroupName": "B",
+      "codeInput": "2061769766584",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,79",
+      "name": "Passierte Tomaten",
+      "taxGroupName": "B",
+      "codeInput": "2067844414903",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,69",
+      "quantity": "0,352",
+      "isWeight": true,
+      "originalAmount": "1,30",
+      "name": "Paprika rot kg",
+      "taxGroupName": "B",
+      "codeInput": "55439",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,33"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,59",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,59",
+      "name": "Gr.Feta/Hirtenk",
+      "taxGroupName": "B",
+      "codeInput": "2020420766932",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "6,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "6,99",
+      "name": "Kaffee gemahlen",
+      "taxGroupName": "B",
+      "codeInput": "2074486540985",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Gouda jung Scheib.",
+      "taxGroupName": "B",
+      "codeInput": "2010196770151",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,69",
+      "name": "Chips Paprika 200g",
+      "taxGroupName": "B",
+      "codeInput": "2089113645398",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,69",
+      "name": "Salatgurke",
+      "taxGroupName": "B",
+      "codeInput": "2039456709302",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,39",
+      "quantity": "0,752",
+      "isWeight": true,
+      "originalAmount": "1,05",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "14,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "14,99",
+      "name": "Kaffeebohnen 1kg",
+      "taxGroupName": "B",
+      "codeInput": "2002877651895",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "2,19",
+      "taxableAmount": "33,43",
+      "netAmount": "31,24"
+    }
+  ]
+}

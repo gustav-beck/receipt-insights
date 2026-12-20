@@ -1,0 +1,222 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260627111410000058",
+  "date": "2026-06-27T11:14:36",
+  "totalAmount": 26.75,
+  "totalAmountString": "26,75",
+  "totalDiscount": "0,87",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "2,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,29",
+      "name": "Basmati Reis",
+      "taxGroupName": "B",
+      "codeInput": "2076175996620",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1,144",
+      "isWeight": true,
+      "originalAmount": "2,85",
+      "name": "Apfel rot kg",
+      "taxGroupName": "B",
+      "codeInput": "96896",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,19",
+      "quantity": "6",
+      "isWeight": false,
+      "originalAmount": "1,14",
+      "name": "Mineralw. still",
+      "taxGroupName": "A",
+      "codeInput": "2077457694095",
+      "discounts": [],
+      "deposit": {
+        "quantity": "6",
+        "taxGroupName": "A",
+        "amount": "1,50",
+        "description": "Pfand",
+        "unitPrice": "0,25"
+      },
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Weizentoast",
+      "taxGroupName": "B",
+      "codeInput": "2080432789246",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Haferdrink 1,8%",
+      "taxGroupName": "A",
+      "codeInput": "2064108290713",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Speisekartoffeln",
+      "taxGroupName": "B",
+      "codeInput": "2025491507851",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,39",
+      "quantity": "1,391",
+      "isWeight": true,
+      "originalAmount": "1,93",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,89",
+      "name": "Freilandeier 10er",
+      "taxGroupName": "B",
+      "codeInput": "2038481645629",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,87"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Speisequark 20%",
+      "taxGroupName": "B",
+      "codeInput": "2004201531850",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Spargel weiß 500g",
+      "taxGroupName": "B",
+      "codeInput": "2005406551651",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,69",
+      "quantity": "2",
+      "isWeight": false,
+      "originalAmount": "1,38",
+      "name": "Passierte Tomaten",
+      "taxGroupName": "B",
+      "codeInput": "2067844414903",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,39",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,39",
+      "name": "Coca-Cola 1,5l",
+      "taxGroupName": "A",
+      "codeInput": "2048585455120",
+      "discounts": [],
+      "deposit": {
+        "quantity": "1",
+        "taxGroupName": "A",
+        "amount": "0,25",
+        "description": "Pfand",
+        "unitPrice": "0,25"
+      },
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,39",
+      "quantity": "0,570",
+      "isWeight": true,
+      "originalAmount": "1,36",
+      "name": "Tomaten Strauch",
+      "taxGroupName": "B",
+      "codeInput": "82668",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Chips Paprika 200g",
+      "taxGroupName": "B",
+      "codeInput": "2089113645398",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "0,84",
+      "taxableAmount": "5,27",
+      "netAmount": "4,43"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "1,41",
+      "taxableAmount": "21,48",
+      "netAmount": "20,07"
+    }
+  ]
+}

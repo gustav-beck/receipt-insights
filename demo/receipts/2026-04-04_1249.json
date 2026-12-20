@@ -1,0 +1,298 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260404124910000038",
+  "date": "2026-04-04T12:49:10",
+  "totalAmount": 47.3,
+  "totalAmountString": "47,30",
+  "totalDiscount": "1,16",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "1,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,69",
+      "name": "Gr.Feta/Hirtenk",
+      "taxGroupName": "B",
+      "codeInput": "2020420766932",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,99",
+      "name": "Bauernkruste",
+      "taxGroupName": "B",
+      "codeInput": "2068071078954",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Penne Rigate",
+      "taxGroupName": "B",
+      "codeInput": "2010428134293",
+      "discounts": [
+        {
+          "description": "Preisvorteil",
+          "amount": "0,30"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,29",
+      "name": "Basmati Reis",
+      "taxGroupName": "B",
+      "codeInput": "2076175996620",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "8,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "8,49",
+      "name": "Olivenöl 750ml",
+      "taxGroupName": "B",
+      "codeInput": "2011475659124",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,29",
+      "name": "Freilandeier 10er",
+      "taxGroupName": "B",
+      "codeInput": "2038481645629",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "4,99",
+      "quantity": "0,443",
+      "isWeight": true,
+      "originalAmount": "2,21",
+      "name": "Paprika rot kg",
+      "taxGroupName": "B",
+      "codeInput": "55439",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Vollmilchschokolade",
+      "taxGroupName": "B",
+      "codeInput": "2090376587233",
+      "discounts": [
+        {
+          "description": "Preisvorteil",
+          "amount": "0,50"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "5,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "5,69",
+      "name": "Kaffee gemahlen",
+      "taxGroupName": "B",
+      "codeInput": "2074486540985",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Bio Tofu",
+      "taxGroupName": "B",
+      "codeInput": "2020155514047",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Schlagsahne 30%",
+      "taxGroupName": "B",
+      "codeInput": "2004226478259",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,69",
+      "quantity": "0,432",
+      "isWeight": true,
+      "originalAmount": "1,16",
+      "name": "Zucchini",
+      "taxGroupName": "B",
+      "codeInput": "44194",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "0,736",
+      "isWeight": true,
+      "originalAmount": "0,88",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "4,09",
+      "quantity": "0,577",
+      "isWeight": true,
+      "originalAmount": "2,36",
+      "name": "Tomaten Strauch",
+      "taxGroupName": "B",
+      "codeInput": "82668",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Gouda jung Scheib.",
+      "taxGroupName": "B",
+      "codeInput": "2010196770151",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,36"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,79",
+      "name": "Knoblauch",
+      "taxGroupName": "B",
+      "codeInput": "2029894958437",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,19",
+      "quantity": "6",
+      "isWeight": false,
+      "originalAmount": "1,14",
+      "name": "Mineralw. still",
+      "taxGroupName": "A",
+      "codeInput": "2077457694095",
+      "discounts": [],
+      "deposit": {
+        "quantity": "6",
+        "taxGroupName": "A",
+        "amount": "1,50",
+        "description": "Pfand",
+        "unitPrice": "0,25"
+      },
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,69",
+      "name": "Gehackte Tomaten",
+      "taxGroupName": "B",
+      "codeInput": "2018013005359",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Gem. Hackfl. 500g",
+      "taxGroupName": "B",
+      "codeInput": "2085527680875",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,09",
+      "quantity": "1,149",
+      "isWeight": true,
+      "originalAmount": "3,55",
+      "name": "Apfel rot kg",
+      "taxGroupName": "B",
+      "codeInput": "96896",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "0,42",
+      "taxableAmount": "2,64",
+      "netAmount": "2,22"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "2,92",
+      "taxableAmount": "44,66",
+      "netAmount": "41,74"
+    }
+  ]
+}

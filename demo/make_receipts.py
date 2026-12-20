@@ -53,9 +53,11 @@ class Product:
     # swing 0.3 = 30 % cheaper than average in that month and 30 % dearer half a
     # year later, and moves a little from week to week.
     season: tuple[float, int] | None
-    offers: dict[date, Decimal]  # Monday of a week on offer: the offer price
+    # Monday of a week on offer: the offer price. Printed as the regular price with
+    # a "Preisvorteil" discount, like Lidl does.
+    offers: dict[date, Decimal]
 
-    def regular_price(self, day: date) -> Decimal:
+    def price_on(self, day: date) -> Decimal:
         price = self.price
         for since, new_price in self.changes:
             if day >= since:
@@ -68,9 +70,6 @@ class Product:
             week = random.Random(f"{self.name} {day.isocalendar()[:2]}").uniform(-0.07, 0.07)
             price = lidl_price(price * Decimal(str(round(factor * (1 + week), 4))))
         return price
-
-    def price_on(self, day: date) -> Decimal:
-        return self.offers.get(monday(day), self.regular_price(day))
 
 
 def product(name, price, chance, tax="B", kg=None, pieces=(1, 1), months=None,
@@ -238,7 +237,7 @@ def add_offers(rng: random.Random) -> None:
             continue
         for week in rng.sample(weeks, rng.choice([0, 1, 2, 2, 3])):
             off = Decimal(str(rng.choice([0.7, 0.75, 0.8])))
-            p.offers[week] = lidl_price(p.regular_price(week) * off)
+            p.offers[week] = lidl_price(p.price_on(week) * off)
 
 
 def article_code(p: Product) -> str:
@@ -261,7 +260,11 @@ def item_line(rng: random.Random, p: Product, day: date) -> tuple[dict, Decimal]
     original = (unit_price * quantity).quantize(CENT, ROUND_HALF_UP)
 
     discounts = []
-    if rng.random() < 0.07:
+    offer_price = p.offers.get(monday(day))
+    if offer_price is not None:
+        off = original - (offer_price * quantity).quantize(CENT, ROUND_HALF_UP)
+        discounts.append({"description": "Preisvorteil", "amount": fmt(off)})
+    elif rng.random() < 0.07:
         off = (original * rng.choice([20, 25, 30]) / 100).quantize(CENT, ROUND_HALF_UP)
         discounts.append({"description": "Lidl Plus Rabatt", "amount": fmt(off)})
 

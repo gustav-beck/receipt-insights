@@ -1,0 +1,78 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260721183020000065",
+  "date": "2026-07-21T18:30:56",
+  "totalAmount": 5.45,
+  "totalAmountString": "5,45",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Möhren 1kg",
+      "taxGroupName": "B",
+      "codeInput": "2059885697071",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,59",
+      "quantity": "2",
+      "isWeight": false,
+      "originalAmount": "1,18",
+      "name": "Butter-Croissa.",
+      "taxGroupName": "B",
+      "codeInput": "2084779380628",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Gouda jung Scheib.",
+      "taxGroupName": "B",
+      "codeInput": "2010196770151",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,29",
+      "name": "Fr.Vollmilch 3,5%",
+      "taxGroupName": "B",
+      "codeInput": "2086578913000",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,36",
+      "taxableAmount": "5,45",
+      "netAmount": "5,09"
+    }
+  ]
+}

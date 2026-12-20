@@ -1,0 +1,97 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260521180020000045",
+  "date": "2026-05-21T18:00:17",
+  "totalAmount": 11.94,
+  "totalAmountString": "11,94",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "2,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,89",
+      "name": "Freilandeier 10er",
+      "taxGroupName": "B",
+      "codeInput": "2038481645629",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,09",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,09",
+      "name": "Spaghetti",
+      "taxGroupName": "B",
+      "codeInput": "2040040546941",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,29",
+      "quantity": "1,150",
+      "isWeight": true,
+      "originalAmount": "1,48",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Grillkohle 3kg",
+      "taxGroupName": "A",
+      "codeInput": "2078458039691",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,99",
+      "name": "Bratwurst grob",
+      "taxGroupName": "B",
+      "codeInput": "2031531576152",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "0,56",
+      "taxableAmount": "3,49",
+      "netAmount": "2,93"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,55",
+      "taxableAmount": "8,45",
+      "netAmount": "7,90"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920261024103810000090",
+  "date": "2026-10-24T10:38:25",
+  "totalAmount": 21.39,
+  "totalAmountString": "21,39",
+  "totalDiscount": "0,75",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "2,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,99",
+      "name": "Teelichter 50er",
+      "taxGroupName": "A",
+      "codeInput": "2085825110317",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,29",
+      "name": "Zwiebeln gelb",
+      "taxGroupName": "B",
+      "codeInput": "2026340797388",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Barilla Fusilli",
+      "taxGroupName": "B",
+      "codeInput": "2038578741372",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,75"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,39",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,39",
+      "name": "Weizentoast",
+      "taxGroupName": "B",
+      "codeInput": "2080432789246",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Coca-Cola 1,5l",
+      "taxGroupName": "A",
+      "codeInput": "2048585455120",
+      "discounts": [],
+      "deposit": {
+        "quantity": "1",
+        "taxGroupName": "A",
+        "amount": "0,25",
+        "description": "Pfand",
+        "unitPrice": "0,25"
+      },
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,09",
+      "quantity": "3",
+      "isWeight": false,
+      "originalAmount": "3,27",
+      "name": "H-Milch 1,5%",
+      "taxGroupName": "B",
+      "codeInput": "2092862514576",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Vollmilchschokolade",
+      "taxGroupName": "B",
+      "codeInput": "2090376587233",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,89",
+      "name": "Freilandeier 10er",
+      "taxGroupName": "B",
+      "codeInput": "2038481645629",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "4,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "4,29",
+      "name": "Prosecco Frizzante",
+      "taxGroupName": "A",
+      "codeInput": "2057892458701",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "1,44",
+      "taxableAmount": "9,02",
+      "netAmount": "7,58"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,81",
+      "taxableAmount": "12,37",
+      "netAmount": "11,56"
+    }
+  ]
+}

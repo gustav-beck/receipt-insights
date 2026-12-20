@@ -1,0 +1,66 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920261022182010000089",
+  "date": "2026-10-22T18:20:54",
+  "totalAmount": 5.61,
+  "totalAmountString": "5,61",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "3,29",
+      "quantity": "0,522",
+      "isWeight": true,
+      "originalAmount": "1,72",
+      "name": "Tomaten Strauch",
+      "taxGroupName": "B",
+      "codeInput": "82668",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,29",
+      "quantity": "0,774",
+      "isWeight": true,
+      "originalAmount": "1,00",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,89",
+      "name": "Freilandeier 10er",
+      "taxGroupName": "B",
+      "codeInput": "2038481645629",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,37",
+      "taxableAmount": "5,61",
+      "netAmount": "5,24"
+    }
+  ]
+}

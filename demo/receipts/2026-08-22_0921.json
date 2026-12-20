@@ -1,0 +1,179 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260822092110000070",
+  "date": "2026-08-22T09:21:21",
+  "totalAmount": 20.68,
+  "totalAmountString": "20,68",
+  "totalDiscount": "0,83",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Speisequark 20%",
+      "taxGroupName": "B",
+      "codeInput": "2004201531850",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,09",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,09",
+      "name": "H-Milch 1,5%",
+      "taxGroupName": "B",
+      "codeInput": "2092862514576",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,33"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Gouda jung Scheib.",
+      "taxGroupName": "B",
+      "codeInput": "2010196770151",
+      "discounts": [
+        {
+          "description": "Preisvorteil",
+          "amount": "0,50"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,19",
+      "quantity": "6",
+      "isWeight": false,
+      "originalAmount": "1,14",
+      "name": "Mineralw. still",
+      "taxGroupName": "A",
+      "codeInput": "2077457694095",
+      "discounts": [],
+      "deposit": {
+        "quantity": "6",
+        "taxGroupName": "A",
+        "amount": "1,50",
+        "description": "Pfand",
+        "unitPrice": "0,25"
+      },
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,19",
+      "quantity": "1,597",
+      "isWeight": true,
+      "originalAmount": "3,50",
+      "name": "Apfel rot kg",
+      "taxGroupName": "B",
+      "codeInput": "96896",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,69",
+      "name": "Bio Baby Spinat",
+      "taxGroupName": "B",
+      "codeInput": "2044748819574",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,89",
+      "name": "Freilandeier 10er",
+      "taxGroupName": "B",
+      "codeInput": "2038481645629",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,79",
+      "name": "Apfelschorle 1,5l",
+      "taxGroupName": "A",
+      "codeInput": "2083630260966",
+      "discounts": [],
+      "deposit": {
+        "quantity": "1",
+        "taxGroupName": "A",
+        "amount": "0,25",
+        "description": "Pfand",
+        "unitPrice": "0,25"
+      },
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,39",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,39",
+      "name": "Toilettenpapier 3lag",
+      "taxGroupName": "A",
+      "codeInput": "2053240127924",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Speisekartoffeln",
+      "taxGroupName": "B",
+      "codeInput": "2025491507851",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "1,13",
+      "taxableAmount": "7,07",
+      "netAmount": "5,94"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,89",
+      "taxableAmount": "13,61",
+      "netAmount": "12,72"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260910192720000076",
+  "date": "2026-09-10T19:27:51",
+  "totalAmount": 10.78,
+  "totalAmountString": "10,78",
+  "totalDiscount": "2,43",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Parmigiano Regg.",
+      "taxGroupName": "B",
+      "codeInput": "2062082958751",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,09",
+      "quantity": "1,169",
+      "isWeight": true,
+      "originalAmount": "2,44",
+      "name": "Apfel rot kg",
+      "taxGroupName": "B",
+      "codeInput": "96896",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,73"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "5,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "5,49",
+      "name": "Olivenöl 750ml",
+      "taxGroupName": "B",
+      "codeInput": "2011475659124",
+      "discounts": [
+        {
+          "description": "Preisvorteil",
+          "amount": "1,70"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Gouda jung Scheib.",
+      "taxGroupName": "B",
+      "codeInput": "2010196770151",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,71",
+      "taxableAmount": "10,78",
+      "netAmount": "10,07"
+    }
+  ]
+}
