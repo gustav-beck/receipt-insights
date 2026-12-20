@@ -34,12 +34,13 @@ def wait_for_code(auth_url: str, timeout_minutes: int, channel: str | None) -> s
 
     with sync_playwright() as p:
         # channel=None uses Playwright's bundled Chromium; "chrome" or "msedge"
-        # use the installed browser, which bot protection flags less often.
+        # use the installed browser, which the login page accepts more reliably.
         browser = p.chromium.launch(
             headless=False,
             channel=channel,
-            # Don't advertise the browser as remote-controlled (no automation banner,
-            # navigator.webdriver stays false); Lidl's bot protection blocks it otherwise.
+            # You log in by hand in this window. Start it like a normal browser,
+            # without the "controlled by automated software" mode, as the login page
+            # rejects that mode.
             ignore_default_args=["--enable-automation"],
             args=["--disable-blink-features=AutomationControlled"],
         )
