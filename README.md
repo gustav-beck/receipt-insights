@@ -98,3 +98,7 @@ uvicorn web.app:app
 
 Not affiliated with or endorsed by Lidl. The Lidl Plus API is not public; this
 project only reads the receipts of my own account.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
