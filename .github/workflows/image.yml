@@ -1,5 +1,5 @@
 # Builds the container image on every push to main and publishes it to the
-# GitHub Container Registry as ghcr.io/gustavbeck02/receipt-insights.
+# GitHub Container Registry as ghcr.io/gustav-beck/receipt-insights.
 name: image
 
 on:
