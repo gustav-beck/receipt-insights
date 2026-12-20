@@ -1,0 +1,66 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260407183710000033",
+  "date": "2026-04-07T18:37:58",
+  "totalAmount": 4.57,
+  "totalAmountString": "4,57",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "1,09",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,09",
+      "name": "Fusilli",
+      "taxGroupName": "B",
+      "codeInput": "2088402104856",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Salami geschn.",
+      "taxGroupName": "B",
+      "codeInput": "2031969993464",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,99",
+      "name": "Avocado 2er",
+      "taxGroupName": "B",
+      "codeInput": "2025119789317",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,30",
+      "taxableAmount": "4,57",
+      "netAmount": "4,27"
+    }
+  ]
+}

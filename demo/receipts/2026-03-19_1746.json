@@ -1,0 +1,90 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260319174610000026",
+  "date": "2026-03-19T17:46:17",
+  "totalAmount": 6.8,
+  "totalAmountString": "6,80",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "4,29",
+      "quantity": "0,518",
+      "isWeight": true,
+      "originalAmount": "2,22",
+      "name": "Tomaten Strauch",
+      "taxGroupName": "B",
+      "codeInput": "82668",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,09",
+      "quantity": "0,919",
+      "isWeight": true,
+      "originalAmount": "1,00",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,89",
+      "quantity": "0,659",
+      "isWeight": true,
+      "originalAmount": "1,90",
+      "name": "Zucchini",
+      "taxGroupName": "B",
+      "codeInput": "44194",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Penne Rigate",
+      "taxGroupName": "B",
+      "codeInput": "2010428134293",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,69",
+      "name": "Gehackte Tomaten",
+      "taxGroupName": "B",
+      "codeInput": "2018013005359",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,44",
+      "taxableAmount": "6,80",
+      "netAmount": "6,36"
+    }
+  ]
+}

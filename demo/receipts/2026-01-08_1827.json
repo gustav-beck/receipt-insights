@@ -1,0 +1,114 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260108182720000008",
+  "date": "2026-01-08T18:27:16",
+  "totalAmount": 19.53,
+  "totalAmountString": "19,53",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Parmigiano Regg.",
+      "taxGroupName": "B",
+      "codeInput": "2062082958751",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "H-Milch 1,5%",
+      "taxGroupName": "B",
+      "codeInput": "2092862514576",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Möhren 1kg",
+      "taxGroupName": "B",
+      "codeInput": "2059885697071",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "9,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "9,99",
+      "name": "Olivenöl 750ml",
+      "taxGroupName": "B",
+      "codeInput": "2011475659124",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,79",
+      "name": "Naturjoghurt 3,5%",
+      "taxGroupName": "B",
+      "codeInput": "2071569800270",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,19",
+      "name": "Clementinen",
+      "taxGroupName": "B",
+      "codeInput": "2088251660579",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,09",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,09",
+      "name": "Salatgurke",
+      "taxGroupName": "B",
+      "codeInput": "2039456709302",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "1,28",
+      "taxableAmount": "19,53",
+      "netAmount": "18,25"
+    }
+  ]
+}

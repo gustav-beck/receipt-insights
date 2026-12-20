@@ -1,0 +1,47 @@
+# The demo: the app with a year of made-up receipts, no Lidl account needed.
+#   docker compose up --build    then open http://localhost:8000
+#   docker compose down          to stop and throw the data away
+# The receipts in demo/receipts go through the same import, parser and catalog
+# as real ones.
+name: receipt-insights-demo
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: receipts
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "receipts"]
+      interval: 2s
+      retries: 30
+
+  # Runs once and exits: schema, demo receipts, parsing, catalog.
+  load:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:demo@db/receipts
+    volumes:
+      - ./demo/receipts:/app/demo/receipts:ro
+    command:
+      - sh
+      - -c
+      - >-
+        python db/migrate.py
+        && python ingest/import_raw_files.py demo/receipts
+        && python ingest/parse_receipts.py
+        && python ingest/load_catalog.py
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:demo@db/receipts
+    command: ["uvicorn", "web.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    depends_on:
+      load:
+        condition: service_completed_successfully

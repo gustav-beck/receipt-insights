@@ -23,8 +23,11 @@ data/                   not in Git: raw receipts as JSON, local database
 db/
   migrations/           numbered SQL files; never edit one that has already run
   migrate.py            applies new files from migrations/, each exactly once
+demo/
+  receipts/             a year of made-up receipts in Lidl's JSON format
+  make_receipts.py      generates them; prices and stories are set in the product list
 ingest/                 everything the nightly job runs (copied into the image)
-  import_raw_files.py   loads receipts saved as JSON files into raw_receipts (PC only)
+  import_raw_files.py   loads receipt JSON files into raw_receipts (old downloads, demo)
   lidl_export.py        downloads new receipts into raw_receipts, keeps the Lidl token fresh
   load_catalog.py       replaces the catalog tables with catalog/products.csv
   lidl_login.py         manual browser login to get a Lidl token (PC only)
@@ -35,10 +38,16 @@ web/                    the web app (FastAPI), runs from the same image
   static/               CSS and other files served as they are
   templates/            HTML pages, filled in with data by Jinja
   app.py                routes and database queries
+compose.yaml            the demo: database, demo receipts and web app
 Dockerfile              builds the image for the nightly job and the web app
 environment.yml         conda env for development on the PC
 requirements.txt        Python packages in the image
 ```
+
+## Demo
+
+- `docker compose up --build`, then open http://localhost:8000
+- Shows a year of made-up receipts from `demo/receipts`, loaded through the real import and parser
 
 ## Development
 

@@ -1,0 +1,90 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260709183710000059",
+  "date": "2026-07-09T18:37:06",
+  "totalAmount": 8.63,
+  "totalAmountString": "8,63",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "2",
+      "isWeight": false,
+      "originalAmount": "1,58",
+      "name": "Mozzarella 125g",
+      "taxGroupName": "B",
+      "codeInput": "2064436557542",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,99",
+      "name": "Avocado 2er",
+      "taxGroupName": "B",
+      "codeInput": "2025119789317",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "0,436",
+      "isWeight": true,
+      "originalAmount": "0,78",
+      "name": "Zucchini",
+      "taxGroupName": "B",
+      "codeInput": "44194",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Gouda jung Scheib.",
+      "taxGroupName": "B",
+      "codeInput": "2010196770151",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Eis Vanille 2l",
+      "taxGroupName": "B",
+      "codeInput": "2014342878997",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,56",
+      "taxableAmount": "8,63",
+      "netAmount": "8,07"
+    }
+  ]
+}

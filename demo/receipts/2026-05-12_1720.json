@@ -1,0 +1,102 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260512172010000044",
+  "date": "2026-05-12T17:20:36",
+  "totalAmount": 14.41,
+  "totalAmountString": "14,41",
+  "totalDiscount": "0,84",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Haferdrink 1,8%",
+      "taxGroupName": "A",
+      "codeInput": "2064108290713",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "4,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "4,99",
+      "name": "Spargel weiß 500g",
+      "taxGroupName": "B",
+      "codeInput": "2005406551651",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Gem. Hackfl. 500g",
+      "taxGroupName": "B",
+      "codeInput": "2085527680875",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,99",
+      "name": "Bratwurst grob",
+      "taxGroupName": "B",
+      "codeInput": "2031531576152",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,79",
+      "name": "Dt. Markenbutter",
+      "taxGroupName": "B",
+      "codeInput": "2029988542503",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,84"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "0,16",
+      "taxableAmount": "0,99",
+      "netAmount": "0,83"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,88",
+      "taxableAmount": "13,42",
+      "netAmount": "12,54"
+    }
+  ]
+}

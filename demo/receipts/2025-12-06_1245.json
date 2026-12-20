@@ -1,0 +1,253 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920251206124510000001",
+  "date": "2025-12-06T12:45:23",
+  "totalAmount": 38.31,
+  "totalAmountString": "38,31",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "5,49",
+      "quantity": "0,414",
+      "isWeight": true,
+      "originalAmount": "2,27",
+      "name": "Paprika rot kg",
+      "taxGroupName": "B",
+      "codeInput": "55439",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "5,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "5,99",
+      "name": "Hähnch.Brustfilet",
+      "taxGroupName": "B",
+      "codeInput": "2071340925467",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Schlagsahne 30%",
+      "taxGroupName": "B",
+      "codeInput": "2004226478259",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Gouda jung Scheib.",
+      "taxGroupName": "B",
+      "codeInput": "2010196770151",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "4,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "4,99",
+      "name": "Kaffee gemahlen",
+      "taxGroupName": "B",
+      "codeInput": "2074486540985",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,69",
+      "name": "Gr.Feta/Hirtenk",
+      "taxGroupName": "B",
+      "codeInput": "2020420766932",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,19",
+      "quantity": "1,423",
+      "isWeight": true,
+      "originalAmount": "3,12",
+      "name": "Apfel rot kg",
+      "taxGroupName": "B",
+      "codeInput": "96896",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "2",
+      "isWeight": false,
+      "originalAmount": "1,98",
+      "name": "Kl. Weihnachtsmann",
+      "taxGroupName": "B",
+      "codeInput": "2048460955173",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Pfefferminztee",
+      "taxGroupName": "B",
+      "codeInput": "2026949855230",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,69",
+      "name": "Passierte Tomaten",
+      "taxGroupName": "B",
+      "codeInput": "2067844414903",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,39",
+      "quantity": "4",
+      "isWeight": false,
+      "originalAmount": "1,56",
+      "name": "Laugenbrezel",
+      "taxGroupName": "B",
+      "codeInput": "2033934247149",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Christkindl Glühwein",
+      "taxGroupName": "A",
+      "codeInput": "2013116350618",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,99",
+      "name": "Bauernkruste",
+      "taxGroupName": "B",
+      "codeInput": "2068071078954",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,79",
+      "quantity": "0,371",
+      "isWeight": true,
+      "originalAmount": "1,41",
+      "name": "Zucchini",
+      "taxGroupName": "B",
+      "codeInput": "44194",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,29",
+      "name": "Zitronen Bio",
+      "taxGroupName": "B",
+      "codeInput": "2034629503593",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,99",
+      "name": "Batterien AA 8er",
+      "taxGroupName": "A",
+      "codeInput": "2030129815040",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Salatgurke",
+      "taxGroupName": "B",
+      "codeInput": "2039456709302",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,89",
+      "name": "Kichererbsen",
+      "taxGroupName": "B",
+      "codeInput": "2030387862993",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "0,87",
+      "taxableAmount": "5,48",
+      "netAmount": "4,61"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "2,15",
+      "taxableAmount": "32,83",
+      "netAmount": "30,68"
+    }
+  ]
+}

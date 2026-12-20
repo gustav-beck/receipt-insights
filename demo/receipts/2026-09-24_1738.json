@@ -1,0 +1,115 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260924173810000073",
+  "date": "2026-09-24T17:38:03",
+  "totalAmount": 17.79,
+  "totalAmountString": "17,79",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "1,39",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,39",
+      "name": "Dt. Markenbutter",
+      "taxGroupName": "B",
+      "codeInput": "2029988542503",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,89",
+      "name": "Mozzarella 125g",
+      "taxGroupName": "B",
+      "codeInput": "2064436557542",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Speisequark 20%",
+      "taxGroupName": "B",
+      "codeInput": "2004201531850",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "6,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "6,99",
+      "name": "Kaffee gemahlen",
+      "taxGroupName": "B",
+      "codeInput": "2074486540985",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,19",
+      "quantity": "6",
+      "isWeight": false,
+      "originalAmount": "1,14",
+      "name": "Mineralw. still",
+      "taxGroupName": "A",
+      "codeInput": "2077457694095",
+      "discounts": [],
+      "deposit": {
+        "quantity": "6",
+        "taxGroupName": "A",
+        "amount": "1,50",
+        "description": "Pfand",
+        "unitPrice": "0,25"
+      },
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "4,89",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "4,89",
+      "name": "Hähnch.Brustfilet",
+      "taxGroupName": "B",
+      "codeInput": "2071340925467",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "0,42",
+      "taxableAmount": "2,64",
+      "netAmount": "2,22"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,99",
+      "taxableAmount": "15,15",
+      "netAmount": "14,16"
+    }
+  ]
+}

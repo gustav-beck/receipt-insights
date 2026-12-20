@@ -1,0 +1,66 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260827171720000067",
+  "date": "2026-08-27T17:17:14",
+  "totalAmount": 8.67,
+  "totalAmountString": "8,67",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Rucola 125g",
+      "taxGroupName": "B",
+      "codeInput": "2063122709561",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,99",
+      "name": "Kichererbsen",
+      "taxGroupName": "B",
+      "codeInput": "2030387862993",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "6,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "6,49",
+      "name": "Hähnch.Brustfilet",
+      "taxGroupName": "B",
+      "codeInput": "2071340925467",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,57",
+      "taxableAmount": "8,67",
+      "netAmount": "8,10"
+    }
+  ]
+}

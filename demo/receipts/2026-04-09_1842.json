@@ -1,0 +1,107 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260409184220000034",
+  "date": "2026-04-09T18:42:23",
+  "totalAmount": 18.56,
+  "totalAmountString": "18,56",
+  "totalDiscount": "0,35",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "0,39",
+      "quantity": "2",
+      "isWeight": false,
+      "originalAmount": "0,78",
+      "name": "Laugenbrezel",
+      "taxGroupName": "B",
+      "codeInput": "2033934247149",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "6,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "6,99",
+      "name": "Spargel weiß 500g",
+      "taxGroupName": "B",
+      "codeInput": "2005406551651",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,69",
+      "quantity": "0,368",
+      "isWeight": true,
+      "originalAmount": "0,99",
+      "name": "Zucchini",
+      "taxGroupName": "B",
+      "codeInput": "44194",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,29",
+      "name": "Freilandeier 10er",
+      "taxGroupName": "B",
+      "codeInput": "2038481645629",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "5,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "5,69",
+      "name": "Kaffee gemahlen",
+      "taxGroupName": "B",
+      "codeInput": "2074486540985",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,39",
+      "quantity": "3",
+      "isWeight": false,
+      "originalAmount": "1,17",
+      "name": "Butter-Croissa.",
+      "taxGroupName": "B",
+      "codeInput": "2084779380628",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,35"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "1,21",
+      "taxableAmount": "18,56",
+      "netAmount": "17,35"
+    }
+  ]
+}

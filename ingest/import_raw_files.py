@@ -1,11 +1,15 @@
-"""Load receipts downloaded as JSON files (data/raw/lidl) into raw_receipts.
+"""Load receipts saved as JSON files into raw_receipts.
 
-A one-off step from the file-based setup to the database. Receipts that are
-already in the table are skipped, so running it again is harmless.
+Used for receipts downloaded as files before the database existed
+(data/raw/lidl, the default) and for the demo receipts (demo/receipts).
+Receipts that are already in the table are skipped, so running it again is harmless.
 
-Run from the repository root:  python ingest/import_raw_files.py
+Run from the repository root:
+    python ingest/import_raw_files.py                  # data/raw/lidl
+    python ingest/import_raw_files.py demo/receipts    # any other folder
 """
 
+import argparse
 import json
 import os
 from datetime import datetime, timezone
@@ -19,8 +23,13 @@ DEFAULT_URL = "postgresql://postgres@localhost/receipts"
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Load receipt JSON files into raw_receipts.")
+    parser.add_argument("folder", nargs="?", type=Path, default=RAW_DIR,
+                        help=f"folder with one JSON file per receipt (default: {RAW_DIR})")
+    args = parser.parse_args()
+
     url = os.environ.get("DATABASE_URL", DEFAULT_URL)
-    paths = sorted(RAW_DIR.glob("*.json"))
+    paths = sorted(args.folder.glob("*.json"))
     inserted = 0
 
     with psycopg.connect(url) as conn:

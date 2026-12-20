@@ -1,0 +1,234 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260425092810000039",
+  "date": "2026-04-25T09:28:31",
+  "totalAmount": 40.13,
+  "totalAmountString": "40,13",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "0,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,69",
+      "name": "Gehackte Tomaten",
+      "taxGroupName": "B",
+      "codeInput": "2018013005359",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,29",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,29",
+      "name": "Fr.Vollmilch 3,5%",
+      "taxGroupName": "B",
+      "codeInput": "2086578913000",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Pesto Genovese",
+      "taxGroupName": "B",
+      "codeInput": "2061769766584",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,99",
+      "name": "Bauernkruste",
+      "taxGroupName": "B",
+      "codeInput": "2068071078954",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "8,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "8,49",
+      "name": "Olivenöl 750ml",
+      "taxGroupName": "B",
+      "codeInput": "2011475659124",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Parmigiano Regg.",
+      "taxGroupName": "B",
+      "codeInput": "2062082958751",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,39",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,39",
+      "name": "Zwiebeln gelb",
+      "taxGroupName": "B",
+      "codeInput": "2026340797388",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,59",
+      "quantity": "2",
+      "isWeight": false,
+      "originalAmount": "1,18",
+      "name": "Butter-Croissa.",
+      "taxGroupName": "B",
+      "codeInput": "2084779380628",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "4,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "4,79",
+      "name": "Hähnch.Brustfilet",
+      "taxGroupName": "B",
+      "codeInput": "2071340925467",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,89",
+      "quantity": "1,371",
+      "isWeight": true,
+      "originalAmount": "3,96",
+      "name": "Apfel rot kg",
+      "taxGroupName": "B",
+      "codeInput": "96896",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "0,79",
+      "name": "Naturjoghurt 3,5%",
+      "taxGroupName": "B",
+      "codeInput": "2071569800270",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1,233",
+      "isWeight": true,
+      "originalAmount": "1,47",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Möhren 1kg",
+      "taxGroupName": "B",
+      "codeInput": "2059885697071",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,05",
+      "quantity": "3",
+      "isWeight": false,
+      "originalAmount": "3,15",
+      "name": "H-Milch 1,5%",
+      "taxGroupName": "B",
+      "codeInput": "2092862514576",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Vollmilchschokolade",
+      "taxGroupName": "B",
+      "codeInput": "2090376587233",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,79",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,79",
+      "name": "Gouda jung Scheib.",
+      "taxGroupName": "B",
+      "codeInput": "2010196770151",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Salami geschn.",
+      "taxGroupName": "B",
+      "codeInput": "2031969993464",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "2,63",
+      "taxableAmount": "40,13",
+      "netAmount": "37,50"
+    }
+  ]
+}

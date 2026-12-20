@@ -1,0 +1,114 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260528194720000046",
+  "date": "2026-05-28T19:47:43",
+  "totalAmount": 16.72,
+  "totalAmountString": "16,72",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "2,39",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,39",
+      "name": "Gem. Hackfl. 500g",
+      "taxGroupName": "B",
+      "codeInput": "2085527680875",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,89",
+      "quantity": "0,857",
+      "isWeight": true,
+      "originalAmount": "2,48",
+      "name": "Tomaten Strauch",
+      "taxGroupName": "B",
+      "codeInput": "82668",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,69",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,69",
+      "name": "Gr.Feta/Hirtenk",
+      "taxGroupName": "B",
+      "codeInput": "2020420766932",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,99",
+      "name": "Bratwurst grob",
+      "taxGroupName": "B",
+      "codeInput": "2031531576152",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Schlagsahne 30%",
+      "taxGroupName": "B",
+      "codeInput": "2004226478259",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,99",
+      "name": "Spargel weiß 500g",
+      "taxGroupName": "B",
+      "codeInput": "2005406551651",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,99",
+      "name": "Avocado 2er",
+      "taxGroupName": "B",
+      "codeInput": "2025119789317",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "1,09",
+      "taxableAmount": "16,72",
+      "netAmount": "15,63"
+    }
+  ]
+}

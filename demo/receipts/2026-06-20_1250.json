@@ -1,0 +1,119 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260620125010000054",
+  "date": "2026-06-20T12:50:09",
+  "totalAmount": 13.49,
+  "totalAmountString": "13,49",
+  "totalDiscount": "0,46",
+  "store": {
+    "id": "DEMO-01",
+    "name": "Musterstadt-Zentrum",
+    "address": "Hauptstraße 1",
+    "postalCode": "12345",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "3,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "3,49",
+      "name": "Spargel weiß 500g",
+      "taxGroupName": "B",
+      "codeInput": "2005406551651",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Chips Paprika 200g",
+      "taxGroupName": "B",
+      "codeInput": "2089113645398",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Eis Vanille 2l",
+      "taxGroupName": "B",
+      "codeInput": "2014342878997",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1,077",
+      "isWeight": true,
+      "originalAmount": "1,28",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Möhren 1kg",
+      "taxGroupName": "B",
+      "codeInput": "2059885697071",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,49",
+      "name": "Erdbeeren 500g",
+      "taxGroupName": "B",
+      "codeInput": "2088634229121",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,29",
+      "quantity": "0,463",
+      "isWeight": true,
+      "originalAmount": "1,52",
+      "name": "Paprika rot kg",
+      "taxGroupName": "B",
+      "codeInput": "55439",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,46"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,88",
+      "taxableAmount": "13,49",
+      "netAmount": "12,61"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920260714172720000060",
+  "date": "2026-07-14T17:27:36",
+  "totalAmount": 11.67,
+  "totalAmountString": "11,67",
+  "totalDiscount": "0,49",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "0,79",
+      "quantity": "2",
+      "isWeight": false,
+      "originalAmount": "1,58",
+      "name": "Mozzarella 125g",
+      "taxGroupName": "B",
+      "codeInput": "2064436557542",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,29",
+      "quantity": "1,079",
+      "isWeight": true,
+      "originalAmount": "1,39",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,28"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,69",
+      "quantity": "0,419",
+      "isWeight": true,
+      "originalAmount": "0,71",
+      "name": "Zucchini",
+      "taxGroupName": "B",
+      "codeInput": "44194",
+      "discounts": [
+        {
+          "description": "Lidl Plus Rabatt",
+          "amount": "0,21"
+        }
+      ],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,99",
+      "name": "Küchenrolle 4er",
+      "taxGroupName": "A",
+      "codeInput": "2095266373559",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "6,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "6,49",
+      "name": "Kaffee gemahlen",
+      "taxGroupName": "B",
+      "codeInput": "2074486540985",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "0,32",
+      "taxableAmount": "1,99",
+      "netAmount": "1,67"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,63",
+      "taxableAmount": "9,68",
+      "netAmount": "9,05"
+    }
+  ]
+}

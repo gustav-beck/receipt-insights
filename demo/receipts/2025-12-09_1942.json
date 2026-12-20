@@ -1,0 +1,121 @@
+{
+  "ticketType": "NATIVE",
+  "id": "9920251209194220000002",
+  "date": "2025-12-09T19:42:47",
+  "totalAmount": 14.72,
+  "totalAmountString": "14,72",
+  "totalDiscount": "0,00",
+  "store": {
+    "id": "DEMO-02",
+    "name": "Musterstadt-Süd",
+    "address": "Gartenweg 12",
+    "postalCode": "12347",
+    "locality": "Musterstadt"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€"
+  },
+  "itemsLine": [
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1,125",
+      "isWeight": true,
+      "originalAmount": "1,34",
+      "name": "Bananen",
+      "taxGroupName": "B",
+      "codeInput": "79276",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "5,99",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "5,99",
+      "name": "Hähnch.Brustfilet",
+      "taxGroupName": "B",
+      "codeInput": "2071340925467",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "3,59",
+      "quantity": "0,315",
+      "isWeight": true,
+      "originalAmount": "1,13",
+      "name": "Zucchini",
+      "taxGroupName": "B",
+      "codeInput": "44194",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Kokosmilch cremig",
+      "taxGroupName": "B",
+      "codeInput": "2022714211567",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "2,09",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "2,09",
+      "name": "Clementinen",
+      "taxGroupName": "B",
+      "codeInput": "2088251660579",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,49",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,49",
+      "name": "Orangensaft 1l",
+      "taxGroupName": "A",
+      "codeInput": "2023473457747",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    },
+    {
+      "currentUnitPrice": "1,19",
+      "quantity": "1",
+      "isWeight": false,
+      "originalAmount": "1,19",
+      "name": "Weizentoast",
+      "taxGroupName": "B",
+      "codeInput": "2080432789246",
+      "discounts": [],
+      "deposit": null,
+      "giftSerialNumber": null
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "A",
+      "percentage": "19,00",
+      "amount": "0,24",
+      "taxableAmount": "1,49",
+      "netAmount": "1,25"
+    },
+    {
+      "taxGroupName": "B",
+      "percentage": "7,00",
+      "amount": "0,87",
+      "taxableAmount": "13,23",
+      "netAmount": "12,36"
+    }
+  ]
+}
