@@ -3,11 +3,7 @@ channels:
   - defaults
 dependencies:
   - python=3.12
-  - pandas
   - beautifulsoup4
-  # Without the Qt GUI toolkit (plots open via Tk): conda's Qt builds conflict
-  # with PostgreSQL 18.
-  - matplotlib-base
   # Local database server for development; same major version as in the cluster.
   - postgresql=18
   - psycopg

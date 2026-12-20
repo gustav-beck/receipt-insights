@@ -66,7 +66,6 @@ Python 3.12 · PostgreSQL 18 · FastAPI · Jinja2 · HTMX · Chart.js · Docker 
 ## Layout
 
 ```
-analytics/      first exploration of the raw data
 catalog/        product catalog as CSV: receipt name → product → group → category
 db/             SQL migrations and the script that applies them
 demo/           made-up receipts and the script that generates them
